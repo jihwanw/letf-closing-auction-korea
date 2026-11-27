@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this pre-registration package, please cite it."
+title: "Pre-registered analysis plan and stage-1 results: cross-channel transmission of single-stock leveraged-ETF rebalancing through the KRX closing auction (Korea, 2026)"
+authors:
+  - family-names: Woo
+    given-names: Jihwan
+    orcid: "https://orcid.org/0000-0002-0424-0242"
+    affiliation: "Amazon Web Services, Seoul, Republic of Korea"
+date-released: 2026-11-28
+license: MIT
+repository-code: "https://github.com/jihwanw/letf-closing-auction-korea"

@@ -1,0 +1,10 @@
+{
+  "title": "Pre-registered analysis plan and stage-1 results: cross-channel transmission of single-stock leveraged-ETF rebalancing through the KRX closing auction (Korea, 2026)",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Pre-registration package for the manuscript on cross-channel transmission of leveraged-fund rebalancing in the 2026 Korean single-stock leveraged ETF episode (Woo, 2026; target journal: Journal of Financial Services Research). Contains the pre-specified analysis plan with its dated amendments (data freeze 2026-11-25; registered by git commit before any computation on post-2026-08-21 data), the stage-1 results memo that applies the plan's pre-specified decision rules, the 5-minute-bar interface card, and the analysis code. No market data are redistributed (KRX Data Marketplace and Yahoo Finance series are subject to their providers' terms).",
+  "creators": [{"name": "Woo, Jihwan", "affiliation": "Amazon Web Services, Seoul, Republic of Korea", "orcid": "0000-0002-0424-0242"}],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": ["leveraged ETF", "single-stock ETF", "closing auction", "rebalancing", "cross-asset transmission", "preregistration", "Korea Exchange", "KOSPI"]
+}
