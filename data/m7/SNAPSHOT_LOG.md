@@ -1,0 +1,270 @@
+## snapshot 20260821 (2026-08-21T12:47:46)
+- universe rows: 1161, single-stock LETF: 16
+- underlying:samsung 005930: bars5m=4255, daily=156
+- underlying:hynix 000660: bars5m=4255, daily=156
+- market:KODEX200 069500: bars5m=4255, daily=156
+- single_letf:KODEX SK하이닉스단일종목레버리지 0193T0: bars5m=0, daily=60
+- single_letf:KODEX 삼성전자단일종목레버리지 0193W0: bars5m=0, daily=60
+- single_letf:TIGER SK하이닉스단일종목레버리지 0195S0: bars5m=0, daily=60
+- single_letf:TIGER 삼성전자단일종목레버리지 0195R0: bars5m=0, daily=60
+- single_letf:SOL SK하이닉스선물단일종목인버스2 0197X0: bars5m=0, daily=60
+- single_letf:ACE SK하이닉스단일종목레버리지 0194T0: bars5m=0, daily=60
+- single_letf:SOL SK하이닉스단일종목레버리지 0197W0: bars5m=0, daily=60
+- single_letf:ACE 삼성전자단일종목레버리지 0194M0: bars5m=0, daily=60
+- single_letf:RISE SK하이닉스단일종목레버리지 0192L0: bars5m=0, daily=60
+- single_letf:RISE 삼성전자단일종목레버리지 0192M0: bars5m=0, daily=60
+- single_letf:1Q SK하이닉스선물단일종목레버리지 0198D0: bars5m=0, daily=60
+- single_letf:1Q 삼성전자선물단일종목레버리지 0198B0: bars5m=0, daily=60
+- single_letf:PLUS 삼성전자단일종목레버리지 0193K0: bars5m=0, daily=60
+- single_letf:KIWOOM SK하이닉스선물단일종목레 0194R0: bars5m=0, daily=60
+- single_letf:PLUS 삼성전자선물단일종목인버스2X 0193L0: bars5m=0, daily=60
+- single_letf:KIWOOM 삼성전자선물단일종목레버리 0194N0: bars5m=0, daily=60
+- index_letf:KODEX 코스닥150레버리지 233740: bars5m=4243, daily=156
+- index_letf:KODEX 200선물인버스2X 252670: bars5m=4255, daily=156
+- index_letf:TIGER 200IT레버리지 243880: bars5m=4255, daily=156
+- index_letf:TIGER 200선물레버리지 267770: bars5m=4209, daily=156
+- tickers with 5m data: 7/23
+
+## snapshot 20260822 (2026-08-22T09:50:15)
+- universe rows: 1161, single-stock LETF: 16
+- underlying:samsung 005930: bars5m=4285, daily=156
+- underlying:hynix 000660: bars5m=4285, daily=156
+- market:KODEX200 069500: bars5m=4285, daily=156
+- single_letf:KODEX SK하이닉스단일종목레버리지 0193T0: bars5m=0, daily=60
+- single_letf:KODEX 삼성전자단일종목레버리지 0193W0: bars5m=0, daily=60
+- single_letf:TIGER SK하이닉스단일종목레버리지 0195S0: bars5m=0, daily=60
+- single_letf:TIGER 삼성전자단일종목레버리지 0195R0: bars5m=0, daily=60
+- single_letf:SOL SK하이닉스선물단일종목인버스2 0197X0: bars5m=0, daily=60
+- single_letf:ACE SK하이닉스단일종목레버리지 0194T0: bars5m=0, daily=60
+- single_letf:SOL SK하이닉스단일종목레버리지 0197W0: bars5m=0, daily=60
+- single_letf:ACE 삼성전자단일종목레버리지 0194M0: bars5m=0, daily=60
+- single_letf:RISE SK하이닉스단일종목레버리지 0192L0: bars5m=0, daily=60
+- single_letf:RISE 삼성전자단일종목레버리지 0192M0: bars5m=0, daily=60
+- single_letf:1Q 삼성전자선물단일종목레버리지 0198B0: bars5m=0, daily=60
+- single_letf:1Q SK하이닉스선물단일종목레버리지 0198D0: bars5m=0, daily=60
+- single_letf:PLUS 삼성전자단일종목레버리지 0193K0: bars5m=0, daily=60
+- single_letf:KIWOOM SK하이닉스선물단일종목레 0194R0: bars5m=0, daily=60
+- single_letf:PLUS 삼성전자선물단일종목인버스2X 0193L0: bars5m=0, daily=60
+- single_letf:KIWOOM 삼성전자선물단일종목레버리 0194N0: bars5m=0, daily=60
+- index_letf:KODEX 코스닥150레버리지 233740: bars5m=4273, daily=156
+- index_letf:KODEX 200선물인버스2X 252670: bars5m=4285, daily=156
+- index_letf:TIGER 200IT레버리지 243880: bars5m=4285, daily=156
+- index_letf:TIGER 200선물레버리지 267770: bars5m=4239, daily=156
+- tickers with 5m data: 7/23
+- invflow 0193T0: rows=60
+- invflow 0193W0: rows=60
+- invflow 0195S0: rows=60
+- invflow 0195R0: rows=60
+- invflow 0197X0: rows=60
+- invflow 0194T0: rows=60
+- invflow 0197W0: rows=60
+- invflow 0194M0: rows=60
+- invflow 0192L0: rows=60
+- invflow 0192M0: rows=60
+- invflow 0198B0: rows=60
+- invflow 0198D0: rows=60
+- invflow 0193K0: rows=60
+- invflow 0194R0: rows=60
+- invflow 0193L0: rows=60
+- invflow 0194N0: rows=60
+- invflow 233740: rows=60
+- invflow 252670: rows=60
+- invflow 243880: rows=60
+- invflow 267770: rows=60
+- shares_daily: 20 codes snapped
+
+## snapshot 20260903 (2026-09-03T11:55:15)
+- universe rows: 1167, single-stock LETF: 16
+- underlying:samsung 005930: bars5m=4893, daily=165
+- underlying:hynix 000660: bars5m=4893, daily=165
+- market:KODEX200 069500: bars5m=4893, daily=165
+- single_letf:KODEX SK하이닉스단일종목레버리지 0193T0: bars5m=4250, daily=69
+- single_letf:KODEX 삼성전자단일종목레버리지 0193W0: bars5m=4250, daily=69
+- single_letf:TIGER SK하이닉스단일종목레버리지 0195S0: bars5m=4250, daily=69
+- single_letf:TIGER 삼성전자단일종목레버리지 0195R0: bars5m=4249, daily=69
+- single_letf:SOL SK하이닉스선물단일종목인버스2 0197X0: bars5m=4250, daily=69
+- single_letf:ACE SK하이닉스단일종목레버리지 0194T0: bars5m=4063, daily=69
+- single_letf:SOL SK하이닉스단일종목레버리지 0197W0: bars5m=4132, daily=69
+- single_letf:ACE 삼성전자단일종목레버리지 0194M0: bars5m=3965, daily=69
+- single_letf:RISE SK하이닉스단일종목레버리지 0192L0: bars5m=3948, daily=69
+- single_letf:RISE 삼성전자단일종목레버리지 0192M0: bars5m=3783, daily=69
+- single_letf:1Q SK하이닉스선물단일종목레버리지 0198D0: bars5m=3776, daily=69
+- single_letf:1Q 삼성전자선물단일종목레버리지 0198B0: bars5m=3601, daily=69
+- single_letf:PLUS 삼성전자단일종목레버리지 0193K0: bars5m=3813, daily=69
+- single_letf:KIWOOM SK하이닉스선물단일종목레 0194R0: bars5m=3894, daily=69
+- single_letf:PLUS 삼성전자선물단일종목인버스2X 0193L0: bars5m=4245, daily=69
+- single_letf:KIWOOM 삼성전자선물단일종목레버리 0194N0: bars5m=3801, daily=69
+- index_letf:KODEX 코스닥150레버리지 233740: bars5m=4881, daily=165
+- index_letf:KODEX 200선물인버스2X 252670: bars5m=4893, daily=165
+- index_letf:TIGER 200IT레버리지 243880: bars5m=4893, daily=165
+- index_letf:TIGER 200선물레버리지 267770: bars5m=4825, daily=165
+- tickers with 5m data: 23/23
+- invflow 0193T0: rows=68
+- invflow 0193W0: rows=68
+- invflow 0195S0: rows=68
+- invflow 0195R0: rows=68
+- invflow 0197X0: rows=68
+- invflow 0194T0: rows=68
+- invflow 0197W0: rows=68
+- invflow 0194M0: rows=68
+- invflow 0192L0: rows=68
+- invflow 0192M0: rows=68
+- invflow 0198D0: rows=68
+- invflow 0198B0: rows=68
+- invflow 0193K0: rows=68
+- invflow 0194R0: rows=68
+- invflow 0193L0: rows=68
+- invflow 0194N0: rows=68
+- invflow 233740: rows=68
+- invflow 252670: rows=68
+- invflow 243880: rows=68
+- invflow 267770: rows=68
+- shares_daily: 20 codes snapped
+
+## snapshot 20261124 (2026-11-24T22:51:50)
+- universe rows: 1190, single-stock LETF: 16
+- underlying:samsung 005930: bars5m=8796, daily=219
+- underlying:hynix 000660: bars5m=8796, daily=219
+- market:KODEX200 069500: bars5m=8796, daily=219
+- single_letf:KODEX SK하이닉스단일종목레버리지 0193T0: bars5m=8153, daily=123
+- single_letf:KODEX 삼성전자단일종목레버리지 0193W0: bars5m=8153, daily=123
+- single_letf:TIGER SK하이닉스단일종목레버리지 0195S0: bars5m=8153, daily=123
+- single_letf:TIGER 삼성전자단일종목레버리지 0195R0: bars5m=8153, daily=123
+- single_letf:SOL SK하이닉스선물단일종목인버스2 0197X0: bars5m=8153, daily=123
+- single_letf:PLUS 삼성전자선물단일종목인버스2X 0193L0: bars5m=8120, daily=123
+- single_letf:ACE 삼성전자단일종목레버리지 0194M0: bars5m=6502, daily=123
+- single_letf:SOL SK하이닉스단일종목레버리지 0197W0: bars5m=7429, daily=123
+- single_letf:ACE SK하이닉스단일종목레버리지 0194T0: bars5m=6973, daily=123
+- single_letf:RISE SK하이닉스단일종목레버리지 0192L0: bars5m=6743, daily=123
+- single_letf:RISE 삼성전자단일종목레버리지 0192M0: bars5m=6345, daily=123
+- single_letf:1Q SK하이닉스선물단일종목레버리지 0198D0: bars5m=5925, daily=123
+- single_letf:1Q 삼성전자선물단일종목레버리지 0198B0: bars5m=5624, daily=123
+- single_letf:PLUS 삼성전자단일종목레버리지 0193K0: bars5m=7258, daily=123
+- single_letf:KIWOOM SK하이닉스선물단일종목레 0194R0: bars5m=6986, daily=123
+- single_letf:KIWOOM 삼성전자선물단일종목레버리 0194N0: bars5m=6767, daily=123
+- index_letf:KODEX 코스닥150레버리지 233740: bars5m=8781, daily=219
+- index_letf:KODEX 200선물인버스2X 252670: bars5m=8796, daily=219
+- index_letf:TIGER 200IT레버리지 243880: bars5m=8796, daily=219
+- index_letf:TIGER 200선물레버리지 267770: bars5m=8654, daily=219
+- tickers with 5m data: 23/23
+- invflow 0193T0: rows=123
+- invflow 0193W0: rows=123
+- invflow 0195S0: rows=123
+- invflow 0195R0: rows=123
+- invflow 0197X0: rows=123
+- invflow 0193L0: rows=123
+- invflow 0194M0: rows=123
+- invflow 0197W0: rows=123
+- invflow 0194T0: rows=123
+- invflow 0192L0: rows=123
+- invflow 0192M0: rows=123
+- invflow 0198D0: rows=123
+- invflow 0198B0: rows=123
+- invflow 0193K0: rows=123
+- invflow 0194R0: rows=123
+- invflow 0194N0: rows=123
+- invflow 233740: rows=123
+- invflow 252670: rows=123
+- invflow 243880: rows=123
+- invflow 267770: rows=123
+- shares_daily: 20 codes snapped
+- us_adr_aum: 7/7 tickers snapped
+
+## snapshot 20261124 (2026-11-24T14:31:40)
+- universe rows: 1190, single-stock LETF: 16
+- underlying:samsung 005930: bars5m=8796, daily=219
+- underlying:hynix 000660: bars5m=8796, daily=219
+- market:KODEX200 069500: bars5m=8796, daily=219
+- single_letf:KODEX SK하이닉스단일종목레버리지 0193T0: bars5m=8153, daily=123
+- single_letf:KODEX 삼성전자단일종목레버리지 0193W0: bars5m=8153, daily=123
+- single_letf:TIGER SK하이닉스단일종목레버리지 0195S0: bars5m=8153, daily=123
+- single_letf:TIGER 삼성전자단일종목레버리지 0195R0: bars5m=8153, daily=123
+- single_letf:SOL SK하이닉스선물단일종목인버스2 0197X0: bars5m=8153, daily=123
+- single_letf:PLUS 삼성전자선물단일종목인버스2X 0193L0: bars5m=8120, daily=123
+- single_letf:ACE 삼성전자단일종목레버리지 0194M0: bars5m=6502, daily=123
+- single_letf:SOL SK하이닉스단일종목레버리지 0197W0: bars5m=7429, daily=123
+- single_letf:ACE SK하이닉스단일종목레버리지 0194T0: bars5m=6973, daily=123
+- single_letf:RISE SK하이닉스단일종목레버리지 0192L0: bars5m=6743, daily=123
+- single_letf:RISE 삼성전자단일종목레버리지 0192M0: bars5m=6345, daily=123
+- single_letf:1Q SK하이닉스선물단일종목레버리지 0198D0: bars5m=5925, daily=123
+- single_letf:1Q 삼성전자선물단일종목레버리지 0198B0: bars5m=5624, daily=123
+- single_letf:PLUS 삼성전자단일종목레버리지 0193K0: bars5m=7258, daily=123
+- single_letf:KIWOOM SK하이닉스선물단일종목레 0194R0: bars5m=6986, daily=123
+- single_letf:KIWOOM 삼성전자선물단일종목레버리 0194N0: bars5m=6767, daily=123
+- index_letf:KODEX 코스닥150레버리지 233740: bars5m=8781, daily=219
+- index_letf:KODEX 200선물인버스2X 252670: bars5m=8796, daily=219
+- index_letf:TIGER 200IT레버리지 243880: bars5m=8796, daily=219
+- index_letf:TIGER 200선물레버리지 267770: bars5m=8654, daily=219
+- tickers with 5m data: 23/23
+- invflow 0193T0: rows=123
+- invflow 0193W0: rows=123
+- invflow 0195S0: rows=123
+- invflow 0195R0: rows=123
+- invflow 0197X0: rows=123
+- invflow 0193L0: rows=123
+- invflow 0194M0: rows=123
+- invflow 0197W0: rows=123
+- invflow 0194T0: rows=123
+- invflow 0192L0: rows=123
+- invflow 0192M0: rows=123
+- invflow 0198D0: rows=123
+- invflow 0198B0: rows=123
+- invflow 0193K0: rows=123
+- invflow 0194R0: rows=123
+- invflow 0194N0: rows=123
+- invflow 233740: rows=123
+- invflow 252670: rows=123
+- invflow 243880: rows=123
+- invflow 267770: rows=123
+- shares_daily: 20 codes snapped
+- us_adr_aum: 7/7 tickers snapped
+
+## snapshot 20261127 (2026-11-27T09:10:03)
+- universe rows: 1191, single-stock LETF: 16
+- underlying:samsung 005930: bars5m=9012, daily=222
+- underlying:hynix 000660: bars5m=9012, daily=222
+- market:KODEX200 069500: bars5m=9012, daily=222
+- single_letf:KODEX SK하이닉스단일종목레버리지 0193T0: bars5m=8369, daily=126
+- single_letf:KODEX 삼성전자단일종목레버리지 0193W0: bars5m=8369, daily=126
+- single_letf:TIGER SK하이닉스단일종목레버리지 0195S0: bars5m=8369, daily=126
+- single_letf:TIGER 삼성전자단일종목레버리지 0195R0: bars5m=8369, daily=126
+- single_letf:SOL SK하이닉스선물단일종목인버스2 0197X0: bars5m=8369, daily=126
+- single_letf:PLUS 삼성전자선물단일종목인버스2X 0193L0: bars5m=8335, daily=126
+- single_letf:SOL SK하이닉스단일종목레버리지 0197W0: bars5m=7625, daily=126
+- single_letf:ACE SK하이닉스단일종목레버리지 0194T0: bars5m=7131, daily=126
+- single_letf:ACE 삼성전자단일종목레버리지 0194M0: bars5m=6618, daily=126
+- single_letf:RISE SK하이닉스단일종목레버리지 0192L0: bars5m=6880, daily=126
+- single_letf:RISE 삼성전자단일종목레버리지 0192M0: bars5m=6459, daily=126
+- single_letf:1Q SK하이닉스선물단일종목레버리지 0198D0: bars5m=6005, daily=126
+- single_letf:1Q 삼성전자선물단일종목레버리지 0198B0: bars5m=5712, daily=126
+- single_letf:PLUS 삼성전자단일종목레버리지 0193K0: bars5m=7391, daily=126
+- single_letf:KIWOOM SK하이닉스선물단일종목레 0194R0: bars5m=7163, daily=126
+- single_letf:KIWOOM 삼성전자선물단일종목레버리 0194N0: bars5m=6923, daily=126
+- index_letf:KODEX 코스닥150레버리지 233740: bars5m=8997, daily=222
+- index_letf:KODEX 200선물인버스2X 252670: bars5m=9012, daily=222
+- index_letf:TIGER 200IT레버리지 243880: bars5m=9012, daily=222
+- index_letf:TIGER 코스닥150 레버리지 233160: bars5m=4291, daily=222
+- tickers with 5m data: 23/23
+- invflow 0193T0: rows=125
+- invflow 0193W0: rows=125
+- invflow 0195S0: rows=125
+- invflow 0195R0: rows=125
+- invflow 0197X0: rows=125
+- invflow 0193L0: rows=125
+- invflow 0197W0: rows=125
+- invflow 0194T0: rows=125
+- invflow 0194M0: rows=125
+- invflow 0192L0: rows=125
+- invflow 0192M0: rows=125
+- invflow 0198D0: rows=125
+- invflow 0198B0: rows=125
+- invflow 0193K0: rows=125
+- invflow 0194R0: rows=125
+- invflow 0194N0: rows=125
+- invflow 233740: rows=125
+- invflow 252670: rows=125
+- invflow 243880: rows=125
+- invflow 233160: rows=60
+- shares_daily: 20 codes snapped
+- us_adr_aum: 7/7 tickers snapped
+

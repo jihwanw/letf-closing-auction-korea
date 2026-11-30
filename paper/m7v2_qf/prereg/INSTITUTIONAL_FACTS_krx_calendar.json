@@ -1,0 +1,103 @@
+{
+ "written": "2026-11-29",
+ "sources_read": [
+  "KRX Regulation site, 유가증권시장 > 매매거래제도일반 (regulation.krx.co.kr/contents/RGL/03/03010100/RGL03010100.jsp), rendered with headless Chrome 2026-11-29",
+  "KRX Regulation site, 매매계약체결방법 > 단일가매매시 체결방법 (RGL03010201), 2026-11-29",
+  "KRX Open site, 코스피200 선물 상품명세 (open.krx.co.kr/contents/OPN/01/01040201/OPN01040201.jsp), 2026-11-29",
+  "KRX Open site, 주식선물 상품명세 (open.krx.co.kr/contents/OPN/01/01040401/OPN01040401T1.jsp), 2026-11-29"
+ ],
+ "facts": [
+  {
+   "id": "KRX-STK-HOURS",
+   "statement": "KOSPI market regular session 09:00–15:30; order entry 08:30–15:30; pre-open off-hours closing-price session 08:30–08:40; post-close off-hours closing-price session 15:40–16:00; after-market 16:00–20:00.",
+   "quote": "정규장 09:00 ~ 15:30 / 호가접수 08:30 ~ 15:30 … 장종료후 시간외 종가 15:40 ~ 16:00 … 애프터마켓 16:00 ~ 20:00",
+   "source": "RGL03010100 매매거래시간 및 호가접수시간",
+   "status": "verified"
+  },
+  {
+   "id": "KRX-STK-HOLIDAYS",
+   "statement": "Trading days Monday–Friday; closed on public holidays, Labour Day, Saturdays, 31 December (or the preceding trading day), and other days the Exchange designates.",
+   "quote": "매매거래일은 월요일부터 금요일까지이며 … 관공서의 공휴일 … 노동절 … 토요일 … 12월31일(공휴일 또는 토요일인 경우에는 직전의 매매거래일) … 기타 거래소가 필요하다고 인정하는 날",
+   "source": "RGL03010100 휴장일",
+   "status": "verified"
+  },
+  {
+   "id": "KRX-STK-CALL-RANDOM-END",
+   "statement": "Every single-price (call) auction ends at a random time chosen by the Exchange within 30 seconds of the scheduled end.",
+   "quote": "모든 단일가매매는 마감시점으로부터 불공정거래 예방 등을 위해 30초이내에서 거래소가 정하는 임의의 시간에 종료됩니다.",
+   "source": "RGL03010201 단일가매매시 체결방법",
+   "status": "verified"
+  },
+  {
+   "id": "KRX-STK-CLOSING-CALL-WINDOW",
+   "statement": "The closing single-price auction for stocks runs 15:20–15:30.",
+   "quote": null,
+   "source": "not retrieved from a primary KRX page today (the 15:20–15:30 pattern was read only on the KRX gold-market page RGL04010102); 유가증권시장 업무규정 시행세칙 to be read",
+   "status": "UNVERIFIED — not used by any window definition (data boundary at 15:00)"
+  },
+  {
+   "id": "KRX-K200F-SPEC",
+   "statement": "KOSPI 200 futures: contract months Mar/Jun/Sep/Dec; last trading day = second Thursday of the contract month (moved earlier if a holiday); regular trading 08:45–15:45 (08:45–15:20 on the last trading day); closing call 15:35–15:45; night session 18:00–06:00; cash settlement.",
+   "quote": "결제월 3, 6, 9, 12월 … 거래시간 정규거래 08:45 ~ 15:45(최종거래일 08:45~15:20) … 최종거래일 각 결제월의 두 번째 목요일(공휴일인 경우 순차적으로 앞당김) … 거래종료시 : 정규거래_15:35~15:45",
+   "source": "OPN01040201",
+   "status": "verified"
+  },
+  {
+   "id": "KRX-SSF-SPEC",
+   "statement": "Single-stock futures: contract months = 2 non-quarterly + 4 quarterly (monthly expiries); last trading day = second Thursday of the contract month; trading 08:45–15:45 (08:45–15:20 on the last trading day); closing call 15:35–15:45 except on the last trading day; multiplier 10.",
+   "quote": "결제월 비분기월 2개, 분기월(3,6,9,12월) 4개 … 거래시간 08:45 ~ 15:45(최종거래일 08:45 ~ 15:20) 최종거래일 각 결제월의 두 번째 목요일(휴장일인 경우 순차적으로 앞당김) … 거래종료시(15:35~15:45) … 1계약금액 주식선물가격 X 10",
+   "source": "OPN01040401T1",
+   "status": "verified"
+  },
+  {
+   "id": "KRX-SSF-VS-STOCK-CLOSE",
+   "statement": "The single-stock futures session (to 15:45, closing call 15:35–15:45) ends after the stock closing auction (15:30). A fund that executes its close-sized rebalancing in futures can do so after the stock close; only the stock leg of the rebalancing can enter the stock closing auction.",
+   "quote": "derived from KRX-STK-HOURS and KRX-SSF-SPEC",
+   "source": "derivation",
+   "status": "derived"
+  },
+  {
+   "id": "EXPIRY-DATES-IN-SAMPLE",
+   "statement": "Second Thursdays within 2026-05-27 → 2026-11-25: 2026-06-11, 07-09, 08-13, 09-10, 10-08, 11-12 (monthly single-stock futures expiries); KOSPI 200 futures/options quarterly expiries among them: 2026-06-11 and 2026-09-10. Holiday adjustment: none of these dates is a KRX holiday in the daily price series (all six appear as trading days in daily_005930.parquet).",
+   "quote": null,
+   "source": "calendar arithmetic from the verified second-Thursday rule; trading-day check against the collected daily series",
+   "status": "verified (rule) + checked (dates)"
+  },
+  {
+   "id": "KOSPI200-REVIEW-JUNE",
+   "statement": "KOSPI 200 regular constituent review effective date, June 2026.",
+   "quote": null,
+   "source": "not retrieved",
+   "status": "UNVERIFIED — event dummy not used until sourced"
+  },
+  {
+   "id": "MSCI-REVIEW-DAYS",
+   "statement": "MSCI May 2026 SAIR and August 2026 QIR implementation dates.",
+   "quote": null,
+   "source": "not retrieved",
+   "status": "UNVERIFIED — event dummy not used until sourced"
+  },
+  {
+   "id": "VI-SIDECAR-DAYS",
+   "statement": "Days with a volatility interruption or sidecar on either treated stock.",
+   "quote": null,
+   "source": "not collected",
+   "status": "PENDING — KRX market data query"
+  },
+  {
+   "id": "FSC-2026-07-16-MEASURES",
+   "statement": "On 16 July 2026 the government's market-situation meeting announced supplementary measures for single-stock leveraged ETFs/ETNs: suspension of new listings and advertising, and an increase of the basic deposit for trading these products from KRW 10 million to KRW 30 million in cash (substitute securities no longer counted), implemented from 31 July 2026.",
+   "quote": "정부는 단일종목 레버리지 상품의 시장안정을 위해 기본예탁금을 기존 1천만원에서 현금만으로 3천만원으로 상향 … (매일경제 2026-07-25); 政府が16日、市場状況点検会議を開き、単一銘柄レバレッジETF補完対策を打ち出した (매일경제 사설 2026-07-16); 当初の発表より早い31日から口座に現金3000万ウォン以上 (매일경제 2026-07-25)",
+   "source": "SECONDARY: mk.co.kr/jp/stock/12107172 (2026-07-25), mk.co.kr/jp/editorial/12100469 (2026-07-16), biz.chosun.com 2026-07-17 and 2026-07-28; primary FSC press release (fsc.go.kr, 2026-07-16) not yet read",
+   "source_type": "secondary (superseded by primary cards)",
+   "status": "SUPERSEDED 2026-11-29 20:5x by INSTITUTIONAL_FACTS_fsc_policy.json (primary FSC releases 87353 of 2026-07-16 and 87403 of 2026-07-24 read; local copies in docs/sources/fsc/)"
+  },
+  {
+   "id": "MOCK-TRADING-2026-08-19",
+   "statement": "Mandatory mock-trading sessions for single-stock leveraged products from 19 August 2026 (claimed in arXiv:2608.22768).",
+   "quote": null,
+   "source": "not retrieved",
+   "status": "UNVERIFIED — not used"
+  }
+ ]
+}

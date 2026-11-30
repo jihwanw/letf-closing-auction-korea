@@ -1,10 +1,16 @@
 {
-  "title": "Pre-registered analysis plan and stage-1 results: cross-channel transmission of single-stock leveraged-ETF rebalancing through the KRX closing auction (Korea, 2026)",
-  "upload_type": "publication",
-  "publication_type": "preprint",
-  "description": "Pre-registration package for the manuscript on cross-channel transmission of leveraged-fund rebalancing in the 2026 Korean single-stock leveraged ETF episode (Woo, 2026; target journal: Journal of Financial Services Research). Contains the pre-specified analysis plan with its dated amendments (data freeze 2026-11-25; registered by git commit before any computation on post-2026-08-21 data), the stage-1 results memo that applies the plan's pre-specified decision rules, the 5-minute-bar interface card, and the analysis code. No market data are redistributed (KRX Data Marketplace and Yahoo Finance series are subject to their providers' terms).",
+  "title": "Replication package: Single-stock leveraged ETF rebalancing reaches the stock market only in part: a pre-registered test of cross-stock price transmission in Korea's 2026 episode",
+  "upload_type": "software",
+  "version": "jfsr-v1",
+  "description": "Replication package (jfsr-v1, 2026-11-30) for the manuscript on the 2026 Korean single-stock leveraged ETF episode (sixteen funds on Samsung Electronics and SK hynix listed on 2026-05-27; author Jihwan Woo; target journal Journal of Financial Services Research). Contains the pre-specified analysis plan with its dated amendments A1-A8 (data freeze 2026-11-25; registered by git commit before any computation on post-2026-08-21 data and deposited as prereg-v1, DOI 10.5281/zenodo.24617649, before the second stage of estimation), the stage-1 and stage-2 memos, institutional-fact cards quoting the primary documents, all collection and analysis code (stages 1, 2, 2b, 2c, 2d), the generators of every table, figure and number in the manuscript, the results files, and SHA-256 manifests of the frozen input files. No market data are redistributed (Korea Exchange Data Marketplace and Yahoo Finance series are subject to their providers' terms); the manifests allow re-collected files to be checked against the ones used.",
   "creators": [{"name": "Woo, Jihwan", "affiliation": "Amazon Web Services, Seoul, Republic of Korea", "orcid": "0000-0002-0424-0242"}],
   "license": "MIT",
   "access_right": "open",
-  "keywords": ["leveraged ETF", "single-stock ETF", "closing auction", "rebalancing", "cross-asset transmission", "preregistration", "Korea Exchange", "KOSPI"]
+  "keywords": ["leveraged ETF", "single-stock ETF", "closing auction", "rebalancing", "price pressure", "preregistration", "replication package", "Korea Exchange", "KOSPI"],
+  "related_identifiers": [
+    {"identifier": "https://github.com/jihwanw/letf-closing-auction-korea/tree/jfsr-v1", "relation": "isSupplementTo", "scheme": "url"},
+    {"identifier": "10.5281/zenodo.24617649", "relation": "isNewVersionOf", "scheme": "doi"},
+    {"identifier": "arXiv:2608.22768", "relation": "references", "scheme": "arxiv"},
+    {"identifier": "arXiv:2608.25844", "relation": "references", "scheme": "arxiv"}
+  ]
 }

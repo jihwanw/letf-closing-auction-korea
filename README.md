@@ -1,17 +1,65 @@
-# Cross-channel transmission of single-stock leveraged-ETF rebalancing through the KRX closing auction — pre-registration package
+# Single-stock leveraged ETF rebalancing reaches the stock market only in part: a pre-registered test of cross-stock price transmission in Korea's 2026 episode
 
-Author: Jihwan Woo (ORCID 0000-0002-0424-0242). Target journal: Journal of Financial Services Research.
+Replication package (release `jfsr-v1`, 30 November 2026). Author: Jihwan Woo (ORCID 0000-0002-0424-0242), Amazon Web Services, Seoul. Target journal: Journal of Financial Services Research.
 
-This repository is the time-stamped pre-registration of the analysis of the 2026 Korean single-stock leveraged ETF episode (16 funds on Samsung Electronics and SK Hynix listed on 2026-05-27).
+| Release | Date | DOI | Content |
+|---|---|---|---|
+| `prereg-v1` | 2026-11-28 | 10.5281/zenodo.24617649 | Registration deposit: analysis plan with amendments A1–A2, stage-1 results memo, 5-minute-bar interface card, stage-1 code. Made public before the second stage of estimation began. |
+| `jfsr-v1` (this release) | 2026-11-30 | 10.5281/zenodo.24686059 | Plan with amendments A1–A8, stage-1 and stage-2 memos, institutional-fact cards, all collection and analysis code (stages 1, 2, 2b, 2c, 2d), the generators of every table, figure and number in the manuscript, the results files, and SHA-256 manifests of the input files. |
 
-| File | Content |
+Concept DOI (always resolves to the latest version): 10.5281/zenodo.24617648.
+
+The layout mirrors the author's working tree, so every script runs unchanged once the input files are placed under `data/m7/` (see "Data"). `prereg-v1` kept the plan at `prereg/`; from `jfsr-v1` it is at `paper/m7v2_qf/prereg/`, where the code expects it.
+
+## Contents
+
+| Path | Content |
 |---|---|
-| `prereg/ANALYSIS_PLAN_LETF_2026-11-25.md` | Pre-specified plan: sample and data freeze (2026-11-25), variable definitions, hypotheses H1–H4 with directional predictions, estimation and inference, placebo design, expected ranges, bug-first thresholds and kill/re-frame criteria. Amendments A1 (before estimation) and A2 (framing and venue, after stage 1) are dated inside the file. |
-| `prereg/RESULTS_STAGE1_2026-11-28.md` | Stage-1 results against the plan, with the pre-specified decision rules applied. |
-| `prereg/INTERFACE_CARD_bars5m.md` | Verified facts about the 5-minute bar data (session coverage 09:00–15:00 KST), which forced the window definitions in Amendment A1. |
-| `code/m7v4_letf_analysis.py` | Stage-1 analysis (H1 grid, placebo rank test, block bootstrap, γ interaction, intraday windows). |
-| `code/m7v4_extend_daily.py` | Daily price collection for control stocks. |
+| `paper/m7v2_qf/prereg/ANALYSIS_PLAN_LETF_2026-11-25.md` | Pre-specified plan (data freeze 2026-11-25; hypotheses H1–H4 with directional predictions; estimation, inference, placebo design; expected ranges, bug-first thresholds, kill and re-frame rules) with dated amendments A1–A8. A1 preceded any estimation; A2 recorded the framing decision after stage 1; A3 the public deposit; A4 the stage-2 facts and the exploratory venue measurement; A5 reporting choices made at the manuscript stage; A6–A8 the computations added during manuscript review, each labelled exploratory. |
+| `paper/m7v2_qf/prereg/RESULTS_STAGE1_2026-11-28.md`, `RESULTS_STAGE2_2026-11-29.md` | Stage memos written against the plan, applying its decision rules. |
+| `paper/m7v2_qf/prereg/INTERFACE_CARD_bars5m.md` | Verified facts about the 5-minute bars (session coverage 09:00–15:00 KST) that fixed the intraday windows (amendment A1). |
+| `paper/m7v2_qf/prereg/INSTITUTIONAL_FACTS_*.json` | Institutional-fact cards: Financial Services Commission measures (press releases 86973, 87353, 87403 and the related releases quoted in the card), Korea Exchange calendar facts, and the sixteen funds' prospectus fields; each row quotes the primary document. |
+| `code/m7_snapshot_data.py`, `code/m7v4_extend_daily.py` | Collection of 5-minute bars and daily prices (Yahoo Finance) and of the ETF universe (Naver Finance). |
+| `code/m7_krx_collect.py`, `code/m7_krx_pdf_collect.py`, `code/m7v4_donor_pool.py`, `code/m7_collect_product_info.py` | Collection of the daily ETF series (KRX MDCSTAT04501), the daily portfolio deposit files (KRX MDCSTAT05001), the KOSPI 200 constituent list and donor pool (KRX MDCSTAT00601), and product fields. The KRX scripts use the author's KRX Data Marketplace login, read from a local credentials file that is not published. |
+| `code/m7v4_letf_analysis.py` | Stage 1 (registered): H1 specification grid, placebo rank test over 182 ordered control pairs, block bootstrap, gain interactions (H3), intraday windows (H4). Output `results/m7v4_letf/summary.json`, which records a 16-hex SHA-256 prefix of every input file it read. |
+| `code/m7v4_stage2_analysis.py` | Stage 2 (amendment A4): event-dummy cells, H2 stock/futures split, matched donor pool, venue decomposition from the portfolio deposit files. Output `stage2.json` and the derived `pdf_legs_<fund>.parquet`. |
+| `code/m7v4_stage2b_manuscript_checks.py`, `…2c_review2_checks.py`, `…2d_review3_checks.py` | Exploratory computations added after registration (amendments A6, A7, A8): held-out and discovery sub-periods, complex-level venue slopes, pair-free control, open-to-close U.S. semiconductor control, influence diagnostics, flow leg, supervisory statistic, collinearity of the registered control. Outputs `stage2b.json`, `stage2c.json`, `stage2d.json`. |
+| `paper/m7v4_jfsr/code/make_numbers_letf.py`, `make_tables_letf.py`, `make_figs_letf.py`, `make_defs_table.py`, `concepts.json` | Generators of `numbers.tex` (every statistic in the prose is a macro read from the results files), of the seven tables, the four figures and the definitions table. `make_figs_letf.py` also writes `fig_stats.json`. |
+| `paper/m7v4_jfsr/code/build.py`, `build_supplement.py`, `make_flat_latex_zip.py`, `make_submission_package.py` | Package builders (anonymised and full PDF, supplement, flattened LaTeX upload). They require the manuscript source, which is not part of this release. |
+| `paper/m7v4_jfsr/code/apply_manual_overrides.py`, `verify_refs_bib.py`, `crossref_lookup.py` | Reference verification against Crossref and the recorded manual decisions. |
+| `paper/m7v4_jfsr/code/sync_public_repo.py` | Builds this repository from the working tree and writes the manifests; verifies by SHA-256 that every published file equals its source. |
+| `paper/m7v4_jfsr/PROVENANCE.md` | Table and figure → results-file → script mapping for the manuscript. |
+| `results/m7v4_letf/*.json` | Results: `summary.json` (stage 1), `stage2.json`, `stage2b.json`, `stage2c.json`, `stage2d.json`, `fig_stats.json`. Each carries its run time and the plan amendment it implements. |
+| `results/m7v4_letf/SHA256_MANIFEST_results.txt` | Hashes of the results files, including the derived `pdf_legs_<fund>.parquet`, which are not redistributed (regenerated by `m7v4_stage2_analysis.py`). |
+| `data/m7/SHA256_MANIFEST_data_m7.txt` | SHA-256, size and modification time of every file in the frozen input directory (336 files), with the data family of each. |
+| `data/m7/INTERFACE_CARD_bars5m.md`, `data/m7/SNAPSHOT_LOG.md` | Interface card read by the supplement builder; log of what was collected when. |
 
-Provenance. The plan was first registered in the author's working repository as commit `e7deca8a` (2026-11-27 23:48:57 KST; SHA-256 of the plan file at that commit `579277224813089d66da4645a30f56b97e88e36c2945c39d01a4c36e4df8df19`), followed by amendment A1 (commit `6d4374c4`, 23:51:13 KST) before any estimation on data after 2026-08-21, the stage-1 run (commit `0cf89107`, 23:58:26 KST) and amendment A2 (commit `b999cf38`, 2026-11-28 00:34:30 KST). The frozen earlier analysis (sample through 2026-08-21) is arXiv:2608.22768; the methods paper is arXiv:2608.25844.
+## Data
 
-Data are not redistributed: daily and 5-minute prices come from Yahoo Finance, ETF shares and NAVs from the KRX Data Marketplace, each under its provider's terms.
+All inputs are public data; none is redistributed here, in line with the providers' terms.
+
+- Korea Exchange, KRX Data Marketplace (data.krx.co.kr): daily ETF statistics (listed shares, net asset value, net assets, prices, traded value; `krx_etf_daily_<code>.parquet`, 35 funds), daily portfolio deposit files for the sixteen single-stock funds, 2026-05-27 to 2026-11-25 (`krx_pdf_single.parquet`), KOSPI 200 constituents as of 2026-05-27, and ETF master fields.
+- Financial Supervisory Service, DART (dart.fss.or.kr): fund prospectuses, read into `INSTITUTIONAL_FACTS_letf_products.json`.
+- Financial Services Commission (fsc.go.kr): press releases 86973 (2026-05-26), 87353 (2026-07-16), 87403 (2026-07-24) and related releases, read into `INSTITUTIONAL_FACTS_fsc_policy.json`.
+- Yahoo Finance: daily prices (`daily_<code>.parquet`) and 5-minute bars (`bars5m_<code>.parquet`, 24 series). Yahoo serves 5-minute bars for a rolling window of about 60 days, so the launch-period bars cannot be re-collected; the author's frozen copies are available on request.
+
+The Korean series are frozen at the KRX close of 2026-11-25 (plan §1). `data/m7/SHA256_MANIFEST_data_m7.txt` lets a reader who re-collects a file check that it matches the file used here; the 99 prefixes recorded in `summary.json` (`meta.data_sha256`) match the manifest.
+
+## Reproduction order
+
+Python 3.13 with pandas 2.2, numpy 2.4, pyarrow 19, scipy 1.17, matplotlib 3.10, requests; `yfinance` 1.6 for collection only. Run from the repository root with the input files under `data/m7/`.
+
+1. `python3 code/m7v4_letf_analysis.py` → `results/m7v4_letf/summary.json` (stage 1; seed 20261125, 2,000 block-bootstrap draws, block length 10, Newey–West lag 5).
+2. `python3 code/m7v4_stage2_analysis.py` → `stage2.json`, `pdf_legs_<fund>.parquet`.
+3. `python3 code/m7v4_stage2b_manuscript_checks.py`, `…2c_review2_checks.py`, `…2d_review3_checks.py` → `stage2b.json`, `stage2c.json`, `stage2d.json`.
+4. `python3 paper/m7v4_jfsr/code/make_figs_letf.py` (also writes `fig_stats.json`), then `make_numbers_letf.py`, `make_tables_letf.py`, `make_defs_table.py` → `numbers.tex`, `tables_tex/T_*.tex`, `figs/fig*.pdf` under `paper/m7v4_jfsr/`.
+
+## Chronology of registration and estimation
+
+The plan was committed to the author's private working repository at 23:48:57 KST on 27 November 2026 (commit `e7deca8a`; SHA-256 of the plan file `579277224813089d66da4645a30f56b97e88e36c2945c39d01a4c36e4df8df19`), when no estimate on data after 21 August 2026 existed. Amendment A1 (commit `6d4374c4`, 23:51:13 KST) preceded the stage-1 run (23:54:46 KST, `summary.json`). Amendment A2 (2026-11-28 00:34 KST) recorded the framing decision. The plan, A1–A2, the stage-1 memo and the stage-1 code were made public as `prereg-v1` on 28 November 2026 before stage 2 ran (2026-11-29 14:03 KST). Stages 2b, 2c and 2d ran on 29 November 2026 at 21:46, 23:16 and 23:57 KST, each after a review round of the manuscript, and are labelled exploratory in the plan (A6–A8) and in the manuscript. The frozen earlier analysis (sample through 2026-08-21) is arXiv:2608.22768; the methods paper is arXiv:2608.25844.
+
+## Citation
+
+Woo, J. (2026). Replication package for "Single-stock leveraged ETF rebalancing reaches the stock market only in part: a pre-registered test of cross-stock price transmission in Korea's 2026 episode" (jfsr-v1). Zenodo. https://doi.org/10.5281/zenodo.24686059
+
+License: MIT (see `LICENSE`).
