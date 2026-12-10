@@ -1,14 +1,15 @@
 {
   "title": "Replication package: Single-stock leveraged ETFs rebalance mostly in futures: portfolio-file evidence and a pre-registered cross-stock test from Korea's 2026 launch",
   "upload_type": "software",
-  "version": "jfm-v2",
-  "description": "Replication package (jfm-v2, 2026-12-10) for the manuscript on the 2026 Korean single-stock leveraged ETF episode (sixteen funds on Samsung Electronics and SK hynix listed on 2026-05-27; author Jihwan Woo). Contains the pre-specified analysis plan with its dated amendments A1-A10 (A9 corrects one feed price against the exchange's series and re-runs all stages, results with the feed price kept; A10 adds a donor-pool sensitivity) (data freeze 2026-11-25; registered by git commit before any computation on post-2026-08-21 data and deposited as prereg-v1, DOI 10.5281/zenodo.24617649, before the second stage of estimation), the stage-1 and stage-2 memos, institutional-fact cards quoting the primary documents, all collection and analysis code (stages 1, 2, 2b, 2c, 2d), the generators of every table, figure and number in the manuscript, the results files, and SHA-256 manifests of the frozen input files. No market data are redistributed (Korea Exchange Data Marketplace and Yahoo Finance series are subject to their providers' terms); the manifests allow re-collected files to be checked against the ones used.",
+  "version": "jfm-v3",
+  "description": "Replication package (jfm-v3, 2026-12-10) for the manuscript on the 2026 Korean single-stock leveraged ETF episode (sixteen funds on Samsung Electronics and SK hynix listed on 2026-05-27; author Jihwan Woo). Contains the pre-specified analysis plan with its dated amendments A1-A10 (A9 corrects one feed price against the exchange's series and re-runs all stages, results with the feed price kept; A10 adds a donor-pool sensitivity) (data freeze 2026-11-25; registered by git commit before any computation on post-2026-08-21 data and deposited as prereg-v1, DOI 10.5281/zenodo.24617649, before the second stage of estimation), the stage-1 and stage-2 memos, institutional-fact cards quoting the primary documents, all collection and analysis code (stages 1, 2, 2b, 2c, 2d), the generators of every table, figure and number in the manuscript, the results files, and SHA-256 manifests of the frozen input files. No market data are redistributed (Korea Exchange Data Marketplace and Yahoo Finance series are subject to their providers' terms); the manifests allow re-collected files to be checked against the ones used.",
   "creators": [{"name": "Woo, Jihwan", "affiliation": "Amazon Web Services, Seoul, Republic of Korea", "orcid": "0000-0002-0424-0242"}],
   "license": "MIT",
   "access_right": "open",
   "keywords": ["leveraged ETF", "single-stock ETF", "closing auction", "rebalancing", "price pressure", "preregistration", "replication package", "Korea Exchange", "KOSPI"],
   "related_identifiers": [
-    {"identifier": "https://github.com/jihwanw/letf-closing-auction-korea/tree/jfm-v2", "relation": "isSupplementTo", "scheme": "url"},
+    {"identifier": "https://github.com/jihwanw/letf-closing-auction-korea/tree/jfm-v3", "relation": "isSupplementTo", "scheme": "url"},
+    {"identifier": "10.5281/zenodo.25036048", "relation": "isNewVersionOf", "scheme": "doi"},
     {"identifier": "10.5281/zenodo.25033996", "relation": "isNewVersionOf", "scheme": "doi"},
     {"identifier": "10.5281/zenodo.24686059", "relation": "isNewVersionOf", "scheme": "doi"},
     {"identifier": "10.5281/zenodo.24617649", "relation": "isNewVersionOf", "scheme": "doi"},

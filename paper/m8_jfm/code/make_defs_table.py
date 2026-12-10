@@ -1,5 +1,5 @@
 """Generate the definitions table in two forms from one row list (code/concepts.json):
-  tables_tex/T_defs_short.{tex,pdf}  -- short form, Appendix Table C1 of the main manuscript (one page)
+  tables_tex/T_defs_short.{tex,pdf}  -- short form, Table 1 of the main manuscript (one page)
   tables_tex/T_defs_full.{tex,pdf}   -- full form, Supplement Table S1 (same numbers, same order)
 Run from paper/m7v4_jfsr with python3."""
 import json, os, subprocess
@@ -35,7 +35,7 @@ write("defs_full", "\n".join(full), "\\scriptsize")
 print(len(rows), "rows")
 
 # full form as a longtable body (for the supplement, which is a plain article and can break the table across pages)
-lt = ["\\begin{longtable}{@{}p{0.6cm}p{3.0cm}p{9.3cm}p{2.8cm}@{}}", "\\caption{Measures and statistics used in the article: full form (same rows, numbering and order as Appendix Table C1 of the main text)}\\label{tab:defsfull}\\\\", "\\toprule", "No. & Concept & Full definition and sources (role) & Applied in \\\\", "\\midrule", "\\endfirsthead",
+lt = ["\\begin{longtable}{@{}p{0.6cm}p{3.0cm}p{9.3cm}p{2.8cm}@{}}", "\\caption{Measures and statistics used in the article: full form (same rows, numbering and order as the short-form table of the main text)}\\label{tab:defsfull}\\\\", "\\toprule", "No. & Concept & Full definition and sources (role) & Applied in \\\\", "\\midrule", "\\endfirsthead",
       "\\toprule", "No. & Concept & Full definition and sources (role) & Applied in \\\\", "\\midrule", "\\endhead", "\\bottomrule", "\\endlastfoot"]
 for r in rows:
     lt.append(f"{r['id']} & {r['name']} & {r['full']} \\emph{{Sources:}} {r['sources']}. & {r['applied']} \\\\[3pt]")
