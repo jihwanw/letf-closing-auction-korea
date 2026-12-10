@@ -1,12 +1,13 @@
 # Single-stock leveraged ETFs rebalance mostly in futures: portfolio-file evidence and a pre-registered cross-stock test from Korea's 2026 launch
 
-Replication package (release `jfm-v1`, 10 December 2026; the first manuscript version is `jfsr-v1`). Author: Jihwan Woo (ORCID 0000-0002-0424-0242), Amazon Web Services, Seoul.
+Replication package (release `jfm-v2`, 10 December 2026; earlier releases `jfsr-v1`, `jfm-v1`). Author: Jihwan Woo (ORCID 0000-0002-0424-0242), Amazon Web Services, Seoul.
 
 | Release | Date | DOI | Content |
 |---|---|---|---|
 | `prereg-v1` | 2026-11-28 | 10.5281/zenodo.24617649 | Registration deposit: analysis plan with amendments A1–A2, stage-1 results memo, 5-minute-bar interface card, stage-1 code. Made public before the second stage of estimation began. |
 | `jfsr-v1` | 2026-11-30 | 10.5281/zenodo.24686059 | Plan with amendments A1–A8, stage-1 and stage-2 memos, institutional-fact cards, all collection and analysis code (stages 1, 2, 2b, 2c, 2d), the generators of every table, figure and number in the manuscript, the results files, and SHA-256 manifests of the input files. |
-| `jfm-v1` (this release) | 2026-12-10 | 10.5281/zenodo.25033996 | Amendment A9 (one feed price corrected against the exchange's daily series: SK hynix close of 2026-06-24), stages 1, 2, 2b, 2c, 2d re-run on the corrected input with unchanged code (the corrected stage results replace the files of `jfsr-v1`; the feed-price results are kept in `results/m7v4_letf_registered_feed_close/`), the exchange-price comparison, the one-day sensitivity, the donor-pool sensitivity (previously an unrecorded step), the futures-leg checks, and the generators for the revised manuscript under `paper/m8_jfm/code/`. |
+| `jfm-v1` | 2026-12-10 | 10.5281/zenodo.25033996 | Amendment A9 (one feed price corrected against the exchange's daily series: SK hynix close of 2026-06-24), stages 1, 2, 2b, 2c, 2d re-run on the corrected input with unchanged code (the corrected stage results replace the files of `jfsr-v1`; the feed-price results are kept in `results/m7v4_letf_registered_feed_close/`), the exchange-price comparison, the one-day sensitivity, the donor-pool sensitivity (previously an unrecorded step), the futures-leg checks, and the generators for the revised manuscript under `paper/m8_jfm/code/`. |
+| `jfm-v2` (this release) | 2026-12-10 | 10.5281/zenodo.25036048 | Amendment A10: donor-pool sensitivity without the Samsung-group affiliates and without all three group affiliates (`results/m8_jfm/donor_affiliate_sensitivity.json`, produced by `code/m8_donor_sensitivity.py`); everything else as `jfm-v1`. |
 
 Concept DOI (always resolves to the latest version): 10.5281/zenodo.24617648.
 
@@ -61,6 +62,6 @@ The plan was committed to the author's private working repository at 23:48:57 KS
 
 ## Citation
 
-Woo, J. (2026). Replication package for "Single-stock leveraged ETFs rebalance mostly in futures: portfolio-file evidence and a pre-registered cross-stock test from Korea's 2026 launch" (jfm-v1). Zenodo. https://doi.org/10.5281/zenodo.25033996
+Woo, J. (2026). Replication package for "Single-stock leveraged ETFs rebalance mostly in futures: portfolio-file evidence and a pre-registered cross-stock test from Korea's 2026 launch" (jfm-v2). Zenodo. https://doi.org/10.5281/zenodo.25036048
 
 License: MIT (see `LICENSE`).

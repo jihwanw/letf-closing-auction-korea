@@ -40,7 +40,7 @@ FILES = [
     "results/m7v4_letf/stage2c.json", "results/m7v4_letf/stage2d.json", "results/m7v4_letf/fig_stats.json",
     # JFM revision (amendment A9): exchange-price checks, sensitivity, futures-leg checks, donor sensitivity; feed-close results kept
     "code/m8_check_krx_stock_ohlc.py", "code/m8_sensitivity_krx_close.py", "code/m8_donor_sensitivity.py", "code/m8_futures_leg_checks.py",
-    "results/m8_jfm/krx_stock_ohlc_check.json", "results/m8_jfm/krx_close_sensitivity.json", "results/m8_jfm/futures_leg_checks.json",
+    "results/m8_jfm/krx_stock_ohlc_check.json", "results/m8_jfm/krx_close_sensitivity.json", "results/m8_jfm/futures_leg_checks.json", "results/m8_jfm/donor_affiliate_sensitivity.json",
     "results/m7v4_letf_registered_feed_close/summary.json", "results/m7v4_letf_registered_feed_close/stage2.json",
     "results/m7v4_letf_registered_feed_close/stage2b.json", "results/m7v4_letf_registered_feed_close/stage2c.json",
     "results/m7v4_letf_registered_feed_close/stage2d.json",

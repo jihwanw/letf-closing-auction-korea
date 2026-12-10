@@ -196,6 +196,10 @@ mac("FutTwoContractFundDays", F8["fund_days_with_two_or_more_contracts"]); mac("
 for _u, _nm in (("000660", "Hy"), ("005930", "Ss")):
     _e = F8["complex_slopes_excluding_roll_days"][_u]["excluding_roll_days"]; mac("RollExStockSlope" + _nm, r(_e["stock_slope"])); mac("RollExFutSlope" + _nm, r(_e["fut_slope"])); mac("RollExDays" + _nm, _e["n_days"])
 mac("RollAllDays", F8["complex_slopes_excluding_roll_days"]["000660"]["all_days"]["n_days"])
+A8 = json.load(open(os.path.join(FSP, "results", "m8_jfm", "donor_affiliate_sensitivity.json")))
+for _k, _nm in (("samsung_affiliates_028260_009150", "AffSs"), ("all_group_affiliates_402340_028260_009150", "AffAll")):
+    _c = A8[_k]; mac(_nm + "Pairs", _c["hy_to_ss|mkt"]["n_pairs"]); mac(_nm + "PairsPlusOne", _c["hy_to_ss|mkt"]["n_pairs"] + 1)
+    mac(_nm + "RankHc", _c["hy_to_ss|mkt"]["rank_hc_one_sided"]); mac(_nm + "RankNw", _c["hy_to_ss|mkt"]["rank_nw_one_sided"]); mac(_nm + "RankSmhHc", _c["hy_to_ss|mkt_us"]["rank_hc_one_sided"]); mac(_nm + "RankSmhNw", _c["hy_to_ss|mkt_us"]["rank_nw_one_sided"])
 # plan registration facts
 mac("PlanDoi", "10.5281/zenodo.24617649"); mac("PlanCommitTime", "27 November 2026, 23:48 KST")
 out = "\n".join(f"\\newcommand{{\\{k}}}{{{v}}}" for k, v in sorted(M.items())) + "\n"

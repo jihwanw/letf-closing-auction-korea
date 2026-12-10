@@ -1,0 +1,35 @@
+{
+ "samsung_affiliates_028260_009150": {
+  "dropped": [
+   "009150",
+   "028260"
+  ],
+  "hy_to_ss|mkt": {
+   "n_pairs": 72,
+   "rank_hc_one_sided": 4,
+   "rank_nw_one_sided": 5
+  },
+  "hy_to_ss|mkt_us": {
+   "n_pairs": 72,
+   "rank_hc_one_sided": 1,
+   "rank_nw_one_sided": 1
+  }
+ },
+ "all_group_affiliates_402340_028260_009150": {
+  "dropped": [
+   "009150",
+   "028260",
+   "402340"
+  ],
+  "hy_to_ss|mkt": {
+   "n_pairs": 56,
+   "rank_hc_one_sided": 3,
+   "rank_nw_one_sided": 5
+  },
+  "hy_to_ss|mkt_us": {
+   "n_pairs": 56,
+   "rank_hc_one_sided": 1,
+   "rank_nw_one_sided": 1
+  }
+ }
+}

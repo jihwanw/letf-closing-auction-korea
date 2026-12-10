@@ -1,5 +1,5 @@
 # SHA-256 manifest of the frozen input directory data/m7 (Korean series frozen at the KRX close of 2026-11-25; files collected through 2026-11-29)
-# generated 2026-12-10T14:14:12+0900 by paper/m8_jfm/code/sync_public_repo.py
+# generated 2026-12-10T15:24:10+0900 by paper/m8_jfm/code/sync_public_repo.py
 # Market data are not redistributed (Yahoo Finance and KRX Data Marketplace terms); a reader who re-collects a file can compare its hash.
 # columns: sha256  size_bytes  mtime_KST  filename  family
 1810f6af03e15874bd5457640f35393fcae57560c718d133a020e4239057838b          3195  2026-11-27T23:06:53+09:00  INTERFACE_CARD_bars5m.md  # other (collection log or earlier-project file; not read by the m7v4 pipeline unless listed above)
