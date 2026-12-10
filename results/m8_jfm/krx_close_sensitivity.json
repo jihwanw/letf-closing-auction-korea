@@ -1,0 +1,98 @@
+{
+ "hy_to_ss|r_on|mkt|nodummy|full": {
+  "orig": {
+   "b_pre": 0.6689563411588598,
+   "b_post": 0.24730165277011104,
+   "z_hc": -1.6385297960856053,
+   "z_nw": -1.523403140288478
+  },
+  "krx_close": {
+   "b_pre": 0.6689563411588598,
+   "b_post": 0.2356890268465091,
+   "z_hc": -1.716758728517719,
+   "z_nw": -1.5918826625994993
+  }
+ },
+ "hy_to_ss|r_on|mkt_us|nodummy|full": {
+  "orig": {
+   "b_pre": 0.46686346917012816,
+   "b_post": -0.1454342470696135,
+   "z_hc": -2.906971881297948,
+   "z_nw": -2.8159118541446273
+  },
+  "krx_close": {
+   "b_pre": 0.46686346917012816,
+   "b_post": -0.16197119987123057,
+   "z_hc": -3.031556492738921,
+   "z_nw": -2.959060568506502
+  }
+ },
+ "ss_to_hy|r_on|mkt|nodummy|full": {
+  "orig": {
+   "b_pre": 0.23463647573199892,
+   "b_post": 1.2953977037224365,
+   "z_hc": 2.8200637641315502,
+   "z_nw": 2.850574459496016
+  },
+  "krx_close": {
+   "b_pre": 0.23463647573199892,
+   "b_post": 1.3225351570953152,
+   "z_hc": 2.820992257902267,
+   "z_nw": 2.8527921169339425
+  }
+ },
+ "ss_to_hy|r_on|mkt_us|nodummy|full": {
+  "orig": {
+   "b_pre": 0.1340622009511291,
+   "b_post": 0.6813584039975827,
+   "z_hc": 1.707444982918668,
+   "z_nw": 1.450396562561802
+  },
+  "krx_close": {
+   "b_pre": 0.1340622009511291,
+   "b_post": 0.6899296767231842,
+   "z_hc": 1.6919265358443305,
+   "z_nw": 1.4418953684541291
+  }
+ },
+ "placebo|hy_to_ss|mkt": {
+  "orig": {
+   "rank_hc_one_sided": 4,
+   "rank_nw_one_sided": 8
+  },
+  "krx_close": {
+   "rank_hc_one_sided": 4,
+   "rank_nw_one_sided": 7
+  }
+ },
+ "placebo|ss_to_hy|mkt": {
+  "orig": {
+   "rank_hc_one_sided": 183,
+   "rank_nw_one_sided": 181
+  },
+  "krx_close": {
+   "rank_hc_one_sided": 183,
+   "rank_nw_one_sided": 181
+  }
+ },
+ "placebo|hy_to_ss|mkt_us": {
+  "orig": {
+   "rank_hc_one_sided": 1,
+   "rank_nw_one_sided": 1
+  },
+  "krx_close": {
+   "rank_hc_one_sided": 1,
+   "rank_nw_one_sided": 1
+  }
+ },
+ "placebo|ss_to_hy|mkt_us": {
+  "orig": {
+   "rank_hc_one_sided": 154,
+   "rank_nw_one_sided": 140
+  },
+  "krx_close": {
+   "rank_hc_one_sided": 153,
+   "rank_nw_one_sided": 139
+  }
+ }
+}

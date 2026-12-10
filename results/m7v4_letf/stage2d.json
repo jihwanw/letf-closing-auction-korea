@@ -1,6 +1,6 @@
 {
  "meta": {
-  "run_at": "2026-11-29T23:57:35",
+  "run_at": "2026-12-10T14:08:22",
   "plan": "A8 (exploratory; cross-review round 3)"
  },
  "supervisory_statistic": {
@@ -47,13 +47,13 @@
    "n": 95
   },
   "post": {
-   "R2_mkt_on_rA_rB": 0.970139443784131,
-   "coef_mkt_on_rA": 0.3047917073829106,
-   "coef_mkt_on_rB": 0.46896113245035065,
-   "VIF_rA_given_rB_mkt": 11.654224094851159,
-   "VIF_rA_given_rB_ew": 5.1986240677597895,
+   "R2_mkt_on_rA_rB": 0.9703385007466786,
+   "coef_mkt_on_rA": 0.29935503414014925,
+   "coef_mkt_on_rB": 0.47530532427301747,
+   "VIF_rA_given_rB_mkt": 11.322551345200432,
+   "VIF_rA_given_rB_ew": 5.01732751858599,
    "n": 124
   }
  },
- "futures_index_stock_slope_abs_max": 0.04715072498999661
+ "futures_index_stock_slope_abs_max": 0.04737485351856574
 }

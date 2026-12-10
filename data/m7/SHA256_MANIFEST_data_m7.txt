@@ -1,5 +1,5 @@
 # SHA-256 manifest of the frozen input directory data/m7 (Korean series frozen at the KRX close of 2026-11-25; files collected through 2026-11-29)
-# generated 2026-11-30T22:53:07+0900 by paper/m7v4_jfsr/code/sync_public_repo.py
+# generated 2026-12-10T14:14:12+0900 by paper/m8_jfm/code/sync_public_repo.py
 # Market data are not redistributed (Yahoo Finance and KRX Data Marketplace terms); a reader who re-collects a file can compare its hash.
 # columns: sha256  size_bytes  mtime_KST  filename  family
 1810f6af03e15874bd5457640f35393fcae57560c718d133a020e4239057838b          3195  2026-11-27T23:06:53+09:00  INTERFACE_CARD_bars5m.md  # other (collection log or earlier-project file; not read by the m7v4 pipeline unless listed above)
@@ -35,7 +35,7 @@ e4222cf57887bcc0f693b9d7e6d21b8da4b62aeff09eba29ff00ee77eb3636eb         13298  
 b1fbe6c018080dc7d59d27c4467a64b03b88ce2f6c8c606bb39da44e24f9dfb6         13169  2026-11-29T14:02:21+09:00  daily_000210.parquet  # Yahoo Finance daily OHLCV (treated stocks, controls, KODEX 200, SMH, KOSPI 200 donor candidates)
 a0f4e0b2b9fc3d1b317a5634bd8b6a21bcc8db7b99ecc5f4637944cf47350ed7         11786  2026-11-29T14:01:47+09:00  daily_000240.parquet  # Yahoo Finance daily OHLCV (treated stocks, controls, KODEX 200, SMH, KOSPI 200 donor candidates)
 7da8e611bebb6ca3cbae76113b1acced9e4fb82ff2594517d458a5c95541fba8         13921  2026-11-27T23:51:41+09:00  daily_000270.parquet  # Yahoo Finance daily OHLCV (treated stocks, controls, KODEX 200, SMH, KOSPI 200 donor candidates)
-7b6771874d38f70b0791c93da2e38bd281d3678828466aba883974c4ad9c17e1         14788  2026-11-27T18:10:04+09:00  daily_000660.parquet  # Yahoo Finance daily OHLCV (treated stocks, controls, KODEX 200, SMH, KOSPI 200 donor candidates)
+57774226b41751bf349416a05fc3bfb149792845da87306b14da0ed8d5470bf6         14656  2026-12-10T14:08:08+09:00  daily_000660.parquet  # Yahoo Finance daily OHLCV (treated stocks, controls, KODEX 200, SMH, KOSPI 200 donor candidates)
 bce229ea1a3b242dae4fb0c03c809135764ff9e3c466c046b232e5d3b4697518         13317  2026-11-29T14:02:10+09:00  daily_000670.parquet  # Yahoo Finance daily OHLCV (treated stocks, controls, KODEX 200, SMH, KOSPI 200 donor candidates)
 bddce1ca2a75e1e87cc4629a3540a9de11ff90469c9fe97470b167be73143935         14127  2026-11-29T14:00:53+09:00  daily_000720.parquet  # Yahoo Finance daily OHLCV (treated stocks, controls, KODEX 200, SMH, KOSPI 200 donor candidates)
 ff8f4a246099aa0e21b9948cb45f47b4d46dec179158200ddfa4d8435a65d168         13050  2026-11-29T14:00:41+09:00  daily_000810.parquet  # Yahoo Finance daily OHLCV (treated stocks, controls, KODEX 200, SMH, KOSPI 200 donor candidates)
@@ -256,6 +256,7 @@ a0fca2cf518f546774bf0f3d27cd2eb20e75ab236d0a42cb3e9f7d9fb05617bd           871  
 6e301cfdfae0135a8b2962678fa880aa8fd89668d33042f725b2803823695617          5202  2026-11-29T14:02:32+09:00  donor_pool_20260527.json  # Matched donor pool (plan section 5, amendment A4)
 d17dddc44956bde8091bfd55a14e07916a136f097bb6faa5a4a514741bd681af         26326  2026-11-24T23:37:28+09:00  etf_product_info_naver_20261124.json  # Naver Finance product fields (secondary source; primary facts are in INSTITUTIONAL_FACTS_letf_products.json)
 a9367030cc876d88802ab2343c24f538fcc5c0a06fca4ce2da6e3df5ef136b8f          2353  2026-11-27T23:51:46+09:00  extend_daily_log.json  # other (collection log or earlier-project file; not read by the m7v4 pipeline unless listed above)
+7b6771874d38f70b0791c93da2e38bd281d3678828466aba883974c4ad9c17e1         14788  2026-12-10T14:08:06+09:00  feed_original_daily_000660.parquet  # other (collection log or earlier-project file; not read by the m7v4 pipeline unless listed above)
 03a51796f381e1b97204488d6017fa7cc82ab5b45625e4231e9d4aea97da693c          5181  2026-09-03T17:33:22+09:00  hk_aum_daily.parquet  # other (collection log or earlier-project file; not read by the m7v4 pipeline unless listed above)
 93689274fe22d1f16bc346fc0fd866060e617dddbb6a6a7e11c06bfca6b6b4da          3944  2026-09-03T16:32:45+09:00  hk_ccass_units.parquet  # other (collection log or earlier-project file; not read by the m7v4 pipeline unless listed above)
 24d41adb7943e3a66466a495d1de4dd061aef13873086c3a666244f522430d2a          3354  2026-09-03T16:53:37+09:00  hk_ccass_units_07347.parquet  # other (collection log or earlier-project file; not read by the m7v4 pipeline unless listed above)
@@ -326,6 +327,8 @@ ef549034f945499245dae4d11beda1c713fd2393efbc3ebc9993f179e7ec677f         27290  
 d77cde452bb18903f245a4908c7c9bb5fb556e94f51a6b695f3124c852630532          3763  2026-11-29T13:59:35+09:00  krx_pdf_collect.log  # other (collection log or earlier-project file; not read by the m7v4 pipeline unless listed above)
 a599ae2ff9c90bb08dabb9f0b717154d434785127b7e7f1ed1a58c7393ad25dd           143  2026-11-29T13:59:35+09:00  krx_pdf_collect_log.json  # other (collection log or earlier-project file; not read by the m7v4 pipeline unless listed above)
 bbfad904e5b8c43363e688ed4404de70e437205a0511f3c08450baa40a9b25a4        112179  2026-11-29T13:59:35+09:00  krx_pdf_single.parquet  # KRX Data Marketplace MDCSTAT05001 daily portfolio deposit files, 16 funds, 2026-05-27 to 2026-11-25
+eaed275bde4a7f00e50d3a45478adb46547387090a41dbc4cd4e34dd6630e118         25944  2026-12-10T10:36:00+09:00  krx_stock_daily_000660.parquet  # other (collection log or earlier-project file; not read by the m7v4 pipeline unless listed above)
+aea107635f924314395f698a27bb9e5ab7c02554e722856e1c268f380a587f1c         25389  2026-12-10T10:35:57+09:00  krx_stock_daily_005930.parquet  # other (collection log or earlier-project file; not read by the m7v4 pipeline unless listed above)
 42c0e672f2ba9333858acfb49ab017b63d25ad4e9d160bb0feee0db52e25e58d          2589  2026-11-27T18:13:38+09:00  shares_daily.csv  # other (collection log or earlier-project file; not read by the m7v4 pipeline unless listed above)
 151e52133874d45b3746c841f27f158a1d0632526deb92cb2e7c59bf9197b06a        100582  2026-08-21T12:47:46+09:00  universe_20260821.csv  # Naver Finance ETF universe snapshots
 a2c02bfd5a33377cdc1b7d854bc169d61a9765f444d1ea2e8bd4214b9036d3ff        101229  2026-08-22T09:50:15+09:00  universe_20260822.csv  # Naver Finance ETF universe snapshots

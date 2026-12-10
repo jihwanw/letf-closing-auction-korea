@@ -1,0 +1,59 @@
+{
+ "meta": {
+  "run_at": "2026-11-29T23:57:35",
+  "plan": "A8 (exploratory; cross-review round 3)"
+ },
+ "supervisory_statistic": {
+  "hynix": {
+   "n_days": 120,
+   "last30_share_of_daily_volume_median": 0.20600162826210275,
+   "ratio_rebal_to_last30_median": 0.08581470114218309,
+   "ratio_rebal_to_last30_p90": 0.20496147497284545,
+   "ratio_rebal_to_last30_max": 0.6246098174177793,
+   "ratio_rebal_plus_flow_to_last30_median": 0.07877480423964156,
+   "ratio_rebal_plus_flow_to_last30_p90": 0.23316750726094976,
+   "ratio_rebal_plus_flow_to_last30_max": 1.0880691224420584,
+   "day_2026_11_24": {
+    "last30_krw_bn": 862.76211,
+    "rebal_krw_bn": 67.22789844,
+    "flow_krw_bn": 0.16212,
+    "ratio_rebal": 0.07792170942694737
+   }
+  },
+  "samsung": {
+   "n_days": 123,
+   "last30_share_of_daily_volume_median": 0.2051069375496918,
+   "ratio_rebal_to_last30_median": 0.07009745703852466,
+   "ratio_rebal_to_last30_p90": 0.19293004820347312,
+   "ratio_rebal_to_last30_max": 0.31157552953191214,
+   "ratio_rebal_plus_flow_to_last30_median": 0.07221067828619802,
+   "ratio_rebal_plus_flow_to_last30_p90": 0.1899149859640006,
+   "ratio_rebal_plus_flow_to_last30_max": 0.4043940629914138,
+   "day_2026_11_24": {
+    "last30_krw_bn": 673.982741,
+    "rebal_krw_bn": 45.585077994,
+    "flow_krw_bn": 1.0415106,
+    "ratio_rebal": 0.06763537880267471
+   }
+  }
+ },
+ "collinearity": {
+  "pre": {
+   "R2_mkt_on_rA_rB": 0.9396880279928516,
+   "coef_mkt_on_rA": 0.2701189873317183,
+   "coef_mkt_on_rB": 0.47886966153635857,
+   "VIF_rA_given_rB_mkt": 6.603493606397976,
+   "VIF_rA_given_rB_ew": 4.020986626842103,
+   "n": 95
+  },
+  "post": {
+   "R2_mkt_on_rA_rB": 0.970139443784131,
+   "coef_mkt_on_rA": 0.3047917073829106,
+   "coef_mkt_on_rB": 0.46896113245035065,
+   "VIF_rA_given_rB_mkt": 11.654224094851159,
+   "VIF_rA_given_rB_ew": 5.1986240677597895,
+   "n": 124
+  }
+ },
+ "futures_index_stock_slope_abs_max": 0.04715072498999661
+}

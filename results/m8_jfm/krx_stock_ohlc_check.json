@@ -1,0 +1,24 @@
+{
+ "005930": {
+  "n_krx_days": 124,
+  "n_matched_days": 124,
+  "open_exact_match": 124,
+  "close_exact_match": 124,
+  "open_max_abs_diff_krw": 0.0,
+  "close_max_abs_diff_krw": 0.0,
+  "overnight_logret_max_abs_diff": 0.0,
+  "overnight_corr": 1.0,
+  "n_overnight": 123
+ },
+ "000660": {
+  "n_krx_days": 124,
+  "n_matched_days": 124,
+  "open_exact_match": 124,
+  "close_exact_match": 123,
+  "open_max_abs_diff_krw": 0.0,
+  "close_max_abs_diff_krw": 41000.0,
+  "overnight_logret_max_abs_diff": 0.01576652540774312,
+  "overnight_corr": 0.9996056352886461,
+  "n_overnight": 123
+ }
+}

@@ -1,11 +1,12 @@
-# Single-stock leveraged ETF rebalancing reaches the stock market only in part: a pre-registered test of cross-stock price transmission in Korea's 2026 episode
+# Single-stock leveraged ETFs rebalance mostly in futures: portfolio-file evidence and a pre-registered cross-stock test from Korea's 2026 launch
 
-Replication package (release `jfsr-v1`, 30 November 2026). Author: Jihwan Woo (ORCID 0000-0002-0424-0242), Amazon Web Services, Seoul. Target journal: Journal of Financial Services Research.
+Replication package (release `jfm-v1`, 10 December 2026; the first manuscript version is `jfsr-v1`). Author: Jihwan Woo (ORCID 0000-0002-0424-0242), Amazon Web Services, Seoul.
 
 | Release | Date | DOI | Content |
 |---|---|---|---|
 | `prereg-v1` | 2026-11-28 | 10.5281/zenodo.24617649 | Registration deposit: analysis plan with amendments A1–A2, stage-1 results memo, 5-minute-bar interface card, stage-1 code. Made public before the second stage of estimation began. |
-| `jfsr-v1` (this release) | 2026-11-30 | 10.5281/zenodo.24686059 | Plan with amendments A1–A8, stage-1 and stage-2 memos, institutional-fact cards, all collection and analysis code (stages 1, 2, 2b, 2c, 2d), the generators of every table, figure and number in the manuscript, the results files, and SHA-256 manifests of the input files. |
+| `jfsr-v1` | 2026-11-30 | 10.5281/zenodo.24686059 | Plan with amendments A1–A8, stage-1 and stage-2 memos, institutional-fact cards, all collection and analysis code (stages 1, 2, 2b, 2c, 2d), the generators of every table, figure and number in the manuscript, the results files, and SHA-256 manifests of the input files. |
+| `jfm-v1` (this release) | 2026-12-10 | 10.5281/zenodo.25033996 | Amendment A9 (one feed price corrected against the exchange's daily series: SK hynix close of 2026-06-24), stages 1, 2, 2b, 2c, 2d re-run on the corrected input with unchanged code (the corrected stage results replace the files of `jfsr-v1`; the feed-price results are kept in `results/m7v4_letf_registered_feed_close/`), the exchange-price comparison, the one-day sensitivity, the donor-pool sensitivity (previously an unrecorded step), the futures-leg checks, and the generators for the revised manuscript under `paper/m8_jfm/code/`. |
 
 Concept DOI (always resolves to the latest version): 10.5281/zenodo.24617648.
 
@@ -52,7 +53,7 @@ Python 3.13 with pandas 2.2, numpy 2.4, pyarrow 19, scipy 1.17, matplotlib 3.10,
 1. `python3 code/m7v4_letf_analysis.py` → `results/m7v4_letf/summary.json` (stage 1; seed 20261125, 2,000 block-bootstrap draws, block length 10, Newey–West lag 5).
 2. `python3 code/m7v4_stage2_analysis.py` → `stage2.json`, `pdf_legs_<fund>.parquet`.
 3. `python3 code/m7v4_stage2b_manuscript_checks.py`, `…2c_review2_checks.py`, `…2d_review3_checks.py` → `stage2b.json`, `stage2c.json`, `stage2d.json`.
-4. `python3 paper/m7v4_jfsr/code/make_figs_letf.py` (also writes `fig_stats.json`), then `make_numbers_letf.py`, `make_tables_letf.py`, `make_defs_table.py` → `numbers.tex`, `tables_tex/T_*.tex`, `figs/fig*.pdf` under `paper/m7v4_jfsr/`.
+4. `python3 paper/m8_jfm/code/make_figs_letf.py` (for `jfsr-v1`: `paper/m7v4_jfsr/code/`) (also writes `fig_stats.json`), then `make_numbers_letf.py`, `make_tables_letf.py`, `make_defs_table.py` → `numbers.tex`, `tables_tex/T_*.tex`, `figs/fig*.pdf` under `paper/m7v4_jfsr/`.
 
 ## Chronology of registration and estimation
 
@@ -60,6 +61,6 @@ The plan was committed to the author's private working repository at 23:48:57 KS
 
 ## Citation
 
-Woo, J. (2026). Replication package for "Single-stock leveraged ETF rebalancing reaches the stock market only in part: a pre-registered test of cross-stock price transmission in Korea's 2026 episode" (jfsr-v1). Zenodo. https://doi.org/10.5281/zenodo.24686059
+Woo, J. (2026). Replication package for "Single-stock leveraged ETFs rebalance mostly in futures: portfolio-file evidence and a pre-registered cross-stock test from Korea's 2026 launch" (jfm-v1). Zenodo. https://doi.org/10.5281/zenodo.25033996
 
 License: MIT (see `LICENSE`).
