@@ -1,4 +1,4 @@
-# Single-stock leveraged ETFs rebalance mostly in futures: portfolio-file evidence and a pre-registered cross-stock test from Korea's 2026 launch
+# Single-stock leveraged ETFs rebalance mostly in futures: portfolio-file evidence and a registered cross-stock test from Korea's 2026 launch
 
 Replication package (release `jfm-v3`, 10 December 2026; earlier releases `jfsr-v1`, `jfm-v1`, `jfm-v2`). Author: Jihwan Woo (ORCID 0000-0002-0424-0242), Amazon Web Services, Seoul.
 
@@ -63,6 +63,6 @@ The plan was committed to the author's private working repository at 23:48:57 KS
 
 ## Citation
 
-Woo, J. (2026). Replication package for "Single-stock leveraged ETFs rebalance mostly in futures: portfolio-file evidence and a pre-registered cross-stock test from Korea's 2026 launch" (jfm-v3). Zenodo. https://doi.org/10.5281/zenodo.25039813
+Woo, J. (2026). Replication package for "Single-stock leveraged ETFs rebalance mostly in futures: portfolio-file evidence and a registered cross-stock test from Korea's 2026 launch" (jfm-v3). Zenodo. https://doi.org/10.5281/zenodo.25039813
 
 License: MIT (see `LICENSE`).
