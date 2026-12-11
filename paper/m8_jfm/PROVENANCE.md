@@ -56,3 +56,5 @@ tagged tree carries its own DOI). Contents: plan with A1–A8, stage memos, inst
 `data/m7` (336 files) and `results/m7v4_letf` (22 files, including the derived `pdf_legs_*.parquet`, which are not redistributed). The
 repository layout mirrors the working tree. Assembled and hash-verified by `code/sync_public_repo.py`; pushed from the author's EC2 host.
 Market data are not redistributed; the 99 input-file hash prefixes recorded in `summary.json` match the manifest.
+
+| Futures market depth (Section 6 paragraph on open interest, volume and futures close; Section 8 and 10 sentences) | code/m8_sstock_futures_series.py, code/m8_futures_market_depth.py | results/m8_jfm/futures_market_depth.json (keys by underlying: funds_position_over_open_interest, net_trade_over_volume, futures_close_over_stock_close_minus_1, abs_basis, spot_field_equals_stock_close_share, valuation_cross_check_ratio); macros FutOiShare*, FutVolShare*, FutBasis*, FutAbsBasis*, FutBasisDays* |

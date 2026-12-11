@@ -168,6 +168,8 @@ mac("FlowRatioSs", r(FL["005930"]["complex_ratio_flow_to_rebal_sumabs"])); mac("
 mac("FlowSumAbsTrnHy", r(FL["000660"]["complex_sum_abs_flow_tn"], 1)); mac("RebalSumAbsTrnHy", r(FL["000660"]["complex_sum_abs_rebal_tn"], 1)); mac("FlowSumAbsTrnSs", r(FL["005930"]["complex_sum_abs_flow_tn"], 1)); mac("RebalSumAbsTrnSs", r(FL["005930"]["complex_sum_abs_rebal_tn"], 1))
 k4 = [k for k in H4n if k.startswith("driver r_pre_A")][0]; k4b = [k for k in H4n if k.startswith("driver r_pa_A")][0]
 mac("HfourPaCleanB", sgn(H4n[k4]["b_inter"], 3)); mac("HfourPaCleanT", sgn(H4n[k4]["t_nw"])); mac("HfourPaCleanBpa", sgn(H4n[k4b]["b_inter"], 3)); mac("HfourPaCleanTpa", sgn(H4n[k4b]["t_nw"]))
+_h2 = {"mkt": H2["hy_to_ss|mkt"], "mkt_us": H2["hy_to_ss|mkt_us"]}
+mac("HtwoRefitMaxDiff", r(max(abs(_h2[k][a_] - H2c[k][b_]) for k in ("mkt", "mkt_us") for a_, b_ in (("b_stock", "b_stock"), ("b_fut", "b_fut"))), 4))
 mac("HtwoDiffMkt", sgn(H2c["mkt"]["diff_stock_minus_fut"], 3)); mac("HtwoDiffMktT", sgn(H2c["mkt"]["t_nw_diff"])); mac("HtwoDiffSmh", sgn(H2c["mkt_us"]["diff_stock_minus_fut"], 3)); mac("HtwoDiffSmhT", sgn(H2c["mkt_us"]["t_nw_diff"]))
 mac("ExDate", "24 November 2026"); mac("ExRetPct", r(100 * EX["r1_hynix"], 1)); mac("ExClose", f"{int(EX['close_hynix']):,}"); mac("ExUnits", f"{int(EX['units_outstanding']):,}")
 mac("ExStockBefore", int(EX["stock_shares_per_unit_before"])); mac("ExStockAfter", int(EX["stock_shares_per_unit_after"])); mac("ExFutBefore", r(EX["fut_contracts_per_unit_before"])); mac("ExFutAfter", r(EX["fut_contracts_per_unit_after"]))
@@ -200,6 +202,14 @@ A8 = json.load(open(os.path.join(FSP, "results", "m8_jfm", "donor_affiliate_sens
 for _k, _nm in (("samsung_affiliates_028260_009150", "AffSs"), ("all_group_affiliates_402340_028260_009150", "AffAll")):
     _c = A8[_k]; mac(_nm + "Pairs", _c["hy_to_ss|mkt"]["n_pairs"]); mac(_nm + "PairsPlusOne", _c["hy_to_ss|mkt"]["n_pairs"] + 1)
     mac(_nm + "RankHc", _c["hy_to_ss|mkt"]["rank_hc_one_sided"]); mac(_nm + "RankNw", _c["hy_to_ss|mkt"]["rank_nw_one_sided"]); mac(_nm + "RankSmhHc", _c["hy_to_ss|mkt_us"]["rank_hc_one_sided"]); mac(_nm + "RankSmhNw", _c["hy_to_ss|mkt_us"]["rank_nw_one_sided"])
+FD = json.load(open(os.path.join(FSP, "results", "m8_jfm", "futures_market_depth.json")))
+for _u, _nm in (("000660", "Hy"), ("005930", "Ss")):
+    _d = FD[_u]
+    mac("FutOiShareMed" + _nm, r(100 * _d["funds_position_over_open_interest"]["median"], 0)); mac("FutOiShareHi" + _nm, r(100 * _d["funds_position_over_open_interest"]["p95"], 0))
+    mac("FutVolShareMed" + _nm, r(100 * _d["net_trade_over_volume"]["median"], 1)); mac("FutVolShareHi" + _nm, r(100 * _d["net_trade_over_volume"]["p95"], 0))
+    mac("FutBasisMed" + _nm, r(100 * _d["futures_close_over_stock_close_minus_1"]["median"], 2)); mac("FutAbsBasisMed" + _nm, r(100 * _d["abs_basis"]["median"], 2)); mac("FutAbsBasisHi" + _nm, r(100 * _d["abs_basis"]["p95"], 1))
+    assert _d["spot_field_equals_stock_close_share"] == 1.0   # the claim "on every day" in the text
+    mac("FutBasisDays" + _nm, _d["n_days"]); mac("FutVolMedContracts" + _nm, f"{int(_d['median_daily_volume_contracts_funds_contract']):,}")
 mac("HtwoCorrGsGfSs", sgn(H2["ss_to_hy|mkt"]["corr_g_stock_g_fut"]))
 mac("OpenGapSsPct", r(100 * s1["H4"]["hy_to_ss|open_gap_check"]["max_abs_log_gap_bar_open_vs_daily_open"], 2)); mac("OpenGapHyPct", r(100 * s1["H4"]["ss_to_hy|open_gap_check"]["max_abs_log_gap_bar_open_vs_daily_open"], 2))
 _d = pd.read_parquet(os.path.join(DATA, "daily_005930.parquet")); _ix = pd.to_datetime(_d.index).tz_localize(None); mac("NPreDays", int(((_ix >= pd.Timestamp("2026-01-02")) & (_ix < pd.Timestamp("2026-05-27"))).sum()))

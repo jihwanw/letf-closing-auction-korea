@@ -1,0 +1,282 @@
+{
+ "KR4A11660003": {
+  "name": "\uc0bc\uc131\uc804\uc790   F 202606 (  10)",
+  "n": 11,
+  "first": "2026-05-27",
+  "last": "2026-06-11",
+  "columns": [
+   "TRD_DD",
+   "TDD_CLSPRC",
+   "FLUC_TP_CD",
+   "CMPPREVDD_PRC",
+   "TDD_OPNPRC",
+   "TDD_HGPRC",
+   "TDD_LWPRC",
+   "SPOT_PRC",
+   "SETL_PRC",
+   "ACC_TRDVOL",
+   "ACC_TRDVAL",
+   "ACC_OPNINT_QTY"
+  ]
+ },
+ "KR4A11670002": {
+  "name": "\uc0bc\uc131\uc804\uc790   F 202607 (  10)",
+  "n": 31,
+  "first": "2026-05-27",
+  "last": "2026-07-09",
+  "columns": [
+   "TRD_DD",
+   "TDD_CLSPRC",
+   "FLUC_TP_CD",
+   "CMPPREVDD_PRC",
+   "TDD_OPNPRC",
+   "TDD_HGPRC",
+   "TDD_LWPRC",
+   "SPOT_PRC",
+   "SETL_PRC",
+   "ACC_TRDVOL",
+   "ACC_TRDVAL",
+   "ACC_OPNINT_QTY"
+  ]
+ },
+ "KR4A11680001": {
+  "name": "\uc0bc\uc131\uc804\uc790   F 202608 (  10)",
+  "n": 55,
+  "first": "2026-05-27",
+  "last": "2026-08-13",
+  "columns": [
+   "TRD_DD",
+   "TDD_CLSPRC",
+   "FLUC_TP_CD",
+   "CMPPREVDD_PRC",
+   "TDD_OPNPRC",
+   "TDD_HGPRC",
+   "TDD_LWPRC",
+   "SPOT_PRC",
+   "SETL_PRC",
+   "ACC_TRDVOL",
+   "ACC_TRDVAL",
+   "ACC_OPNINT_QTY"
+  ]
+ },
+ "KR4A11690000": {
+  "name": "\uc0bc\uc131\uc804\uc790   F 202609 (  10)",
+  "n": 74,
+  "first": "2026-05-27",
+  "last": "2026-09-10",
+  "columns": [
+   "TRD_DD",
+   "TDD_CLSPRC",
+   "FLUC_TP_CD",
+   "CMPPREVDD_PRC",
+   "TDD_OPNPRC",
+   "TDD_HGPRC",
+   "TDD_LWPRC",
+   "SPOT_PRC",
+   "SETL_PRC",
+   "ACC_TRDVOL",
+   "ACC_TRDVAL",
+   "ACC_OPNINT_QTY"
+  ]
+ },
+ "KR4A116A0005": {
+  "name": "\uc0bc\uc131\uc804\uc790   F 202610 (  10)",
+  "n": 60,
+  "first": "2026-07-10",
+  "last": "2026-10-08",
+  "columns": [
+   "TRD_DD",
+   "TDD_CLSPRC",
+   "FLUC_TP_CD",
+   "CMPPREVDD_PRC",
+   "TDD_OPNPRC",
+   "TDD_HGPRC",
+   "TDD_LWPRC",
+   "SPOT_PRC",
+   "SETL_PRC",
+   "ACC_TRDVOL",
+   "ACC_TRDVAL",
+   "ACC_OPNINT_QTY"
+  ]
+ },
+ "KR4A116B0004": {
+  "name": "\uc0bc\uc131\uc804\uc790   F 202611 (  10)",
+  "n": 60,
+  "first": "2026-08-14",
+  "last": "2026-11-12",
+  "columns": [
+   "TRD_DD",
+   "TDD_CLSPRC",
+   "FLUC_TP_CD",
+   "CMPPREVDD_PRC",
+   "TDD_OPNPRC",
+   "TDD_HGPRC",
+   "TDD_LWPRC",
+   "SPOT_PRC",
+   "SETL_PRC",
+   "ACC_TRDVOL",
+   "ACC_TRDVAL",
+   "ACC_OPNINT_QTY"
+  ]
+ },
+ "KR4A116C0003": {
+  "name": "\uc0bc\uc131\uc804\uc790   F 202612 (  10)",
+  "n": 124,
+  "first": "2026-05-27",
+  "last": "2026-11-25",
+  "columns": [
+   "TRD_DD",
+   "TDD_CLSPRC",
+   "FLUC_TP_CD",
+   "CMPPREVDD_PRC",
+   "TDD_OPNPRC",
+   "TDD_HGPRC",
+   "TDD_LWPRC",
+   "SPOT_PRC",
+   "SETL_PRC",
+   "ACC_TRDVOL",
+   "ACC_TRDVAL",
+   "ACC_OPNINT_QTY"
+  ]
+ },
+ "KR4A50660005": {
+  "name": "SK\ud558\uc774\ub2c9\uc2a4 F 202606 (  10)",
+  "n": 11,
+  "first": "2026-05-27",
+  "last": "2026-06-11",
+  "columns": [
+   "TRD_DD",
+   "TDD_CLSPRC",
+   "FLUC_TP_CD",
+   "CMPPREVDD_PRC",
+   "TDD_OPNPRC",
+   "TDD_HGPRC",
+   "TDD_LWPRC",
+   "SPOT_PRC",
+   "SETL_PRC",
+   "ACC_TRDVOL",
+   "ACC_TRDVAL",
+   "ACC_OPNINT_QTY"
+  ]
+ },
+ "KR4A50670004": {
+  "name": "SK\ud558\uc774\ub2c9\uc2a4 F 202607 (  10)",
+  "n": 31,
+  "first": "2026-05-27",
+  "last": "2026-07-09",
+  "columns": [
+   "TRD_DD",
+   "TDD_CLSPRC",
+   "FLUC_TP_CD",
+   "CMPPREVDD_PRC",
+   "TDD_OPNPRC",
+   "TDD_HGPRC",
+   "TDD_LWPRC",
+   "SPOT_PRC",
+   "SETL_PRC",
+   "ACC_TRDVOL",
+   "ACC_TRDVAL",
+   "ACC_OPNINT_QTY"
+  ]
+ },
+ "KR4A50680003": {
+  "name": "SK\ud558\uc774\ub2c9\uc2a4 F 202608 (  10)",
+  "n": 55,
+  "first": "2026-05-27",
+  "last": "2026-08-13",
+  "columns": [
+   "TRD_DD",
+   "TDD_CLSPRC",
+   "FLUC_TP_CD",
+   "CMPPREVDD_PRC",
+   "TDD_OPNPRC",
+   "TDD_HGPRC",
+   "TDD_LWPRC",
+   "SPOT_PRC",
+   "SETL_PRC",
+   "ACC_TRDVOL",
+   "ACC_TRDVAL",
+   "ACC_OPNINT_QTY"
+  ]
+ },
+ "KR4A50690002": {
+  "name": "SK\ud558\uc774\ub2c9\uc2a4 F 202609 (  10)",
+  "n": 74,
+  "first": "2026-05-27",
+  "last": "2026-09-10",
+  "columns": [
+   "TRD_DD",
+   "TDD_CLSPRC",
+   "FLUC_TP_CD",
+   "CMPPREVDD_PRC",
+   "TDD_OPNPRC",
+   "TDD_HGPRC",
+   "TDD_LWPRC",
+   "SPOT_PRC",
+   "SETL_PRC",
+   "ACC_TRDVOL",
+   "ACC_TRDVAL",
+   "ACC_OPNINT_QTY"
+  ]
+ },
+ "KR4A506A0003": {
+  "name": "SK\ud558\uc774\ub2c9\uc2a4 F 202610 (  10)",
+  "n": 60,
+  "first": "2026-07-10",
+  "last": "2026-10-08",
+  "columns": [
+   "TRD_DD",
+   "TDD_CLSPRC",
+   "FLUC_TP_CD",
+   "CMPPREVDD_PRC",
+   "TDD_OPNPRC",
+   "TDD_HGPRC",
+   "TDD_LWPRC",
+   "SPOT_PRC",
+   "SETL_PRC",
+   "ACC_TRDVOL",
+   "ACC_TRDVAL",
+   "ACC_OPNINT_QTY"
+  ]
+ },
+ "KR4A506B0002": {
+  "name": "SK\ud558\uc774\ub2c9\uc2a4 F 202611 (  10)",
+  "n": 60,
+  "first": "2026-08-14",
+  "last": "2026-11-12",
+  "columns": [
+   "TRD_DD",
+   "TDD_CLSPRC",
+   "FLUC_TP_CD",
+   "CMPPREVDD_PRC",
+   "TDD_OPNPRC",
+   "TDD_HGPRC",
+   "TDD_LWPRC",
+   "SPOT_PRC",
+   "SETL_PRC",
+   "ACC_TRDVOL",
+   "ACC_TRDVAL",
+   "ACC_OPNINT_QTY"
+  ]
+ },
+ "KR4A506C0001": {
+  "name": "SK\ud558\uc774\ub2c9\uc2a4 F 202612 (  10)",
+  "n": 124,
+  "first": "2026-05-27",
+  "last": "2026-11-25",
+  "columns": [
+   "TRD_DD",
+   "TDD_CLSPRC",
+   "FLUC_TP_CD",
+   "CMPPREVDD_PRC",
+   "TDD_OPNPRC",
+   "TDD_HGPRC",
+   "TDD_LWPRC",
+   "SPOT_PRC",
+   "SETL_PRC",
+   "ACC_TRDVOL",
+   "ACC_TRDVAL",
+   "ACC_OPNINT_QTY"
+  ]
+ }
+}
