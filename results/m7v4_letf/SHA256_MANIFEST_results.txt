@@ -1,5 +1,5 @@
 # SHA-256 manifest of results/m7v4_letf (JSON results are included in this repository; pdf_legs_*.parquet are derived from the KRX portfolio deposit files by code/m7v4_stage2_analysis.py and are not redistributed)
-# generated 2026-12-11T11:37:05+0900 by paper/m8_jfm/code/sync_public_repo.py
+# generated 2026-12-11T12:26:54+0900 by paper/m8_jfm/code/sync_public_repo.py
 # Regenerate pdf_legs_*.parquet by running code/m7v4_stage2_analysis.py with data/m7/krx_pdf_single.parquet in place.
 # columns: sha256  size_bytes  mtime_KST  filename  family
 a2a4b3f5646aeb15937267c13d6579da70dc5fb8c2c219e179564d8fc21e45e9           262  2026-12-10T14:09:00+09:00  fig_stats.json  # other (collection log or earlier-project file; not read by the m7v4 pipeline unless listed above)

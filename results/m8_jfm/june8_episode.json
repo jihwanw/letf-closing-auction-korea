@@ -1,0 +1,18 @@
+{
+ "date_shock": "2026-06-08",
+ "trading_days_after_launch": 7,
+ "ace_close_krw": 30000.0,
+ "ace_ret_d8": 0.4970059880239521,
+ "ace_close_over_nav_d8": 0.8586139943721169,
+ "ace_nav_ret_d8": -0.1288922709107443,
+ "stock_ret_d8": -0.07681159420289851,
+ "stock_ret_d9": 0.15907901622187337,
+ "ace_ret_d9": -0.2703333333333333,
+ "ace_close_over_nav_d9": 0.003920748505699123,
+ "others_ret_d8_min": -0.1777607753124203,
+ "others_ret_d8_max": -0.15349740932642486,
+ "others_ret_d9_min": 0.27973748974569324,
+ "others_ret_d9_max": 0.3393019726858877,
+ "others_max_abs_close_over_nav_d8": 0.04682157832183376,
+ "n_other_long_funds": 6
+}

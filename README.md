@@ -1,6 +1,6 @@
 # Single-stock leveraged ETFs rebalance mostly in futures: portfolio-file evidence and a registered cross-stock test from Korea's 2026 launch
 
-Replication package (release `jfm-v4`, 10 December 2026; earlier releases `jfsr-v1`, `jfm-v1`, `jfm-v2`, `jfm-v3`). Author: Jihwan Woo (ORCID 0000-0002-0424-0242), Amazon Web Services, Seoul.
+Replication package (release `jfm-v5`, 11 December 2026; earlier releases `jfsr-v1`, `jfm-v1` to `jfm-v4`). Author: Jihwan Woo (ORCID 0000-0002-0424-0242), Amazon Web Services, Seoul.
 
 | Release | Date | DOI | Content |
 |---|---|---|---|
@@ -9,7 +9,8 @@ Replication package (release `jfm-v4`, 10 December 2026; earlier releases `jfsr-
 | `jfm-v1` | 2026-12-10 | 10.5281/zenodo.25033996 | Amendment A9 (one feed price corrected against the exchange's daily series: SK hynix close of 2026-06-24), stages 1, 2, 2b, 2c, 2d re-run on the corrected input with unchanged code (the corrected stage results replace the files of `jfsr-v1`; the feed-price results are kept in `results/m7v4_letf_registered_feed_close/`), the exchange-price comparison, the one-day sensitivity, the donor-pool sensitivity (previously an unrecorded step), the futures-leg checks, and the generators for the revised manuscript under `paper/m8_jfm/code/`. |
 | `jfm-v2` | 2026-12-10 | 10.5281/zenodo.25036048 | Amendment A10: donor-pool sensitivity without the Samsung-group affiliates and without all three group affiliates (`results/m8_jfm/donor_affiliate_sensitivity.json`, produced by `code/m8_donor_sensitivity.py`); everything else as `jfm-v1`. |
 | `jfm-v3` | 2026-12-10 | 10.5281/zenodo.25039813 | Revised manuscript generators: separate supplementary file, corrected definitions table (`paper/m8_jfm/code/concepts.json`), build script, and the abstract-comparison script for the literature table (`paper/m8_jfm/code/m8_fetch_abstracts.py`); results as `jfm-v2`. |
-| `jfm-v4` (this release) | 2026-12-10 | 10.5281/zenodo.25076758 | Corrections from the sentence-level review: number generators (futures-leg share from the slope, open-gap, correlation and trading-day macros, long futures-index fund stock shares), the stock-valuation check in `code/m8_futures_leg_checks.py`, the definitions table, the table labels; amendment A11 (time label of A1). Results of stages 1 to 2d as `jfm-v3`. |
+| `jfm-v4` | 2026-12-10 | 10.5281/zenodo.25076758 | Corrections from the sentence-level review: number generators (futures-leg share from the slope, open-gap, correlation and trading-day macros, long futures-index fund stock shares), the stock-valuation check in `code/m8_futures_leg_checks.py`, the definitions table, the table labels; amendment A11 (time label of A1). Results of stages 1 to 2d as `jfm-v3`. |
+| `jfm-v5` (this release) | 2026-12-11 | 10.5281/zenodo.25077356 | The introduction's example of 8 June 2026 (closing price of the ACE SK hynix fund against the stock and its sister funds): `code/m8_june8_episode.py`, `results/m8_jfm/june8_episode.json`, and the number generator. Results of stages 1 to 2d as `jfm-v4`. |
 
 Concept DOI (always resolves to the latest version): 10.5281/zenodo.24617648.
 
@@ -64,6 +65,6 @@ The plan was committed to the author's private working repository at 23:48:57 KS
 
 ## Citation
 
-Woo, J. (2026). Replication package for "Single-stock leveraged ETFs rebalance mostly in futures: portfolio-file evidence and a registered cross-stock test from Korea's 2026 launch" (jfm-v4). Zenodo. https://doi.org/10.5281/zenodo.25076758
+Woo, J. (2026). Replication package for "Single-stock leveraged ETFs rebalance mostly in futures: portfolio-file evidence and a registered cross-stock test from Korea's 2026 launch" (jfm-v5). Zenodo. https://doi.org/10.5281/zenodo.25077356
 
 License: MIT (see `LICENSE`).

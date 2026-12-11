@@ -209,6 +209,10 @@ _pf = {x["code"]: x for x in s2["direct_measure_pdf"]["per_fund"]}
 _ls = [100 * _pf[c]["stock_share_of_exposure_median"] for c in ("0194N0", "0194R0", "0198B0", "0198D0")]
 mac("FutIdxStockShareMin", r(min(_ls), 0)); mac("FutIdxStockShareMax", r(max(_ls), 0))
 mac("FutIdxKiwoomSlopeMin", r(min(_pf[c]["slope_stockleg_on_model_demand"] for c in ("0194N0", "0194R0")), 2)); mac("FutIdxKiwoomSlopeMax", r(max(_pf[c]["slope_stockleg_on_model_demand"] for c in ("0194N0", "0194R0")), 2))
+J8 = json.load(open(os.path.join(FSP, "results", "m8_jfm", "june8_episode.json")))
+mac("JuneClose", f"{int(J8['ace_close_krw']):,}"); mac("JuneEtfRet", r(100 * J8["ace_ret_d8"], 1)); mac("JuneNavGap", r(100 * J8["ace_close_over_nav_d8"], 1)); mac("JuneStockFall", r(-100 * J8["stock_ret_d8"], 1))
+mac("JuneOthersFallLo", r(-100 * J8["others_ret_d8_max"], 0)); mac("JuneOthersFallHi", r(-100 * J8["others_ret_d8_min"], 0))
+mac("JuneNextEtf", r(-100 * J8["ace_ret_d9"], 1)); mac("JuneNextStock", r(100 * J8["stock_ret_d9"], 1)); mac("JuneNextOthersLo", r(100 * J8["others_ret_d9_min"], 0)); mac("JuneNextOthersHi", r(100 * J8["others_ret_d9_max"], 0))
 # plan registration facts
 mac("PlanDoi", "10.5281/zenodo.24617649"); mac("PlanCommitTime", "27 November 2026, 23:48 KST")
 out = "\n".join(f"\\newcommand{{\\{k}}}{{{v}}}" for k, v in sorted(M.items())) + "\n"
