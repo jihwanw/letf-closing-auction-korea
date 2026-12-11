@@ -47,3 +47,12 @@ for und in ["005930","000660"]:
     C[und]=out
 res["complex_slopes_excluding_roll_days"]=C
 json.dump(res,open(os.path.join(OUT,"futures_leg_checks.json"),"w"),indent=1); print(json.dumps(C,indent=1))
+
+# (iv) stock-leg valuation check: implied price of the stock row (valuation amount / shares per creation unit) against the previous trading day's close
+st=pdf[pdf.SECUGRP_ID=="ST"].copy()
+st["und"]=np.where(st.COMPST_ISU_CD=="000660","000660",np.where(st.COMPST_ISU_CD=="005930","005930",None)); st=st[st.und.notna() & (st.shares_per_CU>0)]
+st["px_implied"]=st.valu_amt/st.shares_per_CU
+st["close_prev"]=st.apply(lambda r: cl[r.und].get(prev.get(r.date)) if prev.get(r.date) is not None else np.nan,axis=1)
+sv=st.dropna(subset=["close_prev"]); rel=(sv.px_implied/sv.close_prev-1).abs()
+res["stock_valuation_check"]={"n_rows":int(len(sv)),"n_equal_within_0p0005":int((rel<0.0005).sum()),"max_abs_rel_diff":float(rel.max()),"n_rows_not_equal":int((rel>=0.0005).sum())}
+json.dump(res,open(os.path.join(OUT,"futures_leg_checks.json"),"w"),indent=1); print(res["stock_valuation_check"])

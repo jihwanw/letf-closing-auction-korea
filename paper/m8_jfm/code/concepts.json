@@ -92,7 +92,7 @@
   {
    "id": "C12",
    "name": "Gain $\\gamma_{j,t}$ and components",
-   "short": "$K_{j,t}/\\mathrm{ADV}_{j,t-1}$ with ADV the 20-day mean won trading value; $\\gamma^{\\mathrm{pre}}$, $\\gamma^{\\mathrm{stock}}$, $\\gamma^{\\mathrm{fut}}$ as defined in §4.3.",
+   "short": "$K_{j,t}/\\mathrm{ADV}_{j,t-1}$ with ADV the 20-day mean won trading value; $\\gamma^{\\mathrm{pre}}$, $\\gamma^{\\mathrm{stock}}$, $\\gamma^{\\mathrm{fut}}$ as defined in Section 5.3.",
    "full": "Eq. (2). $\\gamma^{\\mathrm{pre}}$ uses listed shares lagged two days and NAV lagged one day; $\\gamma^{\\mathrm{stock}}$ and $\\gamma^{\\mathrm{fut}}$ sum $K$ over the ten stock-index and six futures-index funds (split by the exchange's benchmark-index field, consistent with all sixteen prospectuses). In regressions the gain is standardised within the post-launch sample, so an interaction coefficient is the change in the cross slope per standard deviation of the gain.",
    "sources": "earlier working paper and companion model (concept); registered plan §2 (author choice)",
    "applied": "Eq. (2); Tables 7, 8; Figure 1"
@@ -101,7 +101,7 @@
    "id": "C13",
    "name": "Minimum detectable effect (MDE)",
    "short": "$(1.645+0.842)\\times$ the Newey--West standard error of the coefficient: one-sided 5 percent test, 80 percent power.",
-   "full": "Reported for the futures-type interaction (H2) as the plan required, and for the full-gain interaction in Section 7 so that the non-replication of the frozen interaction can be read against the sample's power.",
+   "full": "Reported for the futures-type interaction (H2) as the plan required, and for the full-gain interaction in Section 8.1 so that the non-replication of the frozen interaction can be read against the sample's power.",
    "sources": "standard power calculation (standard); registered plan H2 (author choice)",
    "applied": "Table 7; Section 7"
   },
@@ -132,8 +132,8 @@
   {
    "id": "C17",
    "name": "Kill/re-frame rules (i)--(iii)",
-   "short": "Pre-registered consequences: (i) H3 fails → no gain-based identification claim; (ii) H2 asymmetry absent → venue claim withdrawn; (iii) H1 sign reversed → reported, no promotion.",
-   "full": "Registered plan §6. Rules (i) and (ii) were applied after stage 1 and stage 2 respectively; rule (iii) was not triggered. The plan also lists statements excluded from any version (imported-variance decomposition, spectral-radius point estimates, calibrations from other studies).",
+   "short": "Registered consequences: (i) H3 fails → no gain-based identification claim; (ii) H2 asymmetry absent → venue claim withdrawn; (iii) H1 sign reversed → reported, no promotion.",
+   "full": "Registered plan §6. Rule (ii) was triggered and applied after stage 2; the trigger of rule (i) did not occur, since both gain coefficients are null, and its re-framing was adopted by amendment A2 after the H1 gain test failed; rule (iii) was not triggered. The plan also lists statements excluded from any version (imported-variance decomposition, spectral-radius point estimates, calibrations from other studies).",
    "sources": "registered plan §6 (author choice); Harvey (2017), Nosek et al. (2018) (practice)",
    "applied": "Sections 4, 7, 8"
   }

@@ -106,3 +106,6 @@ Comparison of the treated stocks' daily opens and closes in the frozen Yahoo fil
 
 ### A10 — 2026-12-10 KST (exploratory; fourth cross-provider review; no registered item changed)
 Donor-pool sensitivity without the Samsung-group affiliates in the pool (Samsung C&T 028260, Samsung Electro-Mechanics 009150) and without all three group affiliates (adding SK Square 402340), regenerated from the stored per-pair z values (`code/m8_donor_sensitivity.py` → `results/m8_jfm/donor_affiliate_sensitivity.json`). Headline placebo ranks (HC/NW, KOSPI 200 control) 4/5 of 73 and 3/5 of 57; semiconductor control 1/1 in both.
+
+### A11 — 2026-12-10 KST (correction of a time label; no registered item changed)
+The header of A1 above reads "2026-11-27 23:55 KST". That is the time at which the entry was typed. The git commit of A1 (6d4374c4) is dated 2026-11-27 23:51:13 +0900 (`git log`), the plan commit (e7deca8a) 23:48:57 +0900, and the stage-1 run 23:54:46 (`results/m7v4_letf_registered_feed_close/summary.json`, meta.run_at). The commit times are the ones that bear on the chronology.

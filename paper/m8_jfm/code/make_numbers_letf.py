@@ -141,8 +141,8 @@ for key, nm in [("hy_to_ss|mkt", "Held"), ("hy_to_ss|mkt_us", "HeldSmh"), ("ss_t
 for und, nm in [("000660", "Hy"), ("005930", "Ss")]:
     c = CL[und]
     mac("CplxStockSlope" + nm, r(c["complex_stock_slope"])); mac("CplxStockSe" + nm, r(c["complex_stock_se_nw"], 3)); mac("CplxFutSlope" + nm, r(c["complex_fut_slope"]))
-    mac("CplxSumSlope" + nm, r(c["complex_stock_slope"] + c["complex_fut_slope"])); mac("CplxStockPct" + nm, pct(c["complex_stock_slope"], 0)); mac("CplxFutPct" + nm, pct(1 - c["complex_stock_slope"], 0)); mac("CplxDays" + nm, c["n_days"])
-mac("SimpleRetMaxChg", r(max(CL[u]["max_abs_slope_change_simple_vs_log"] for u in CL), 2))
+    mac("CplxSumSlope" + nm, r(c["complex_stock_slope"] + c["complex_fut_slope"])); mac("CplxStockPct" + nm, pct(c["complex_stock_slope"], 0)); mac("CplxFutPct" + nm, pct(c["complex_fut_slope"], 0)); mac("CplxDays" + nm, c["n_days"])
+mac("SimpleRetMaxChg", r(max(CL[u]["max_abs_slope_change_simple_vs_log"] for u in CL), 3))
 mac("TopTwoShareSs", pct(DS["005930"]["top2_share_launch"], 0)); mac("TopTwoShareHy", pct(DS["000660"]["top2_share_launch"], 0)); mac("AumLaunchTotTrn", r(DS["aum_launch_total_all"] / 1e12, 1))
 mac("PdfAdjacentObs", 16 * 123)
 # other grid cells quoted in prose
@@ -200,6 +200,15 @@ A8 = json.load(open(os.path.join(FSP, "results", "m8_jfm", "donor_affiliate_sens
 for _k, _nm in (("samsung_affiliates_028260_009150", "AffSs"), ("all_group_affiliates_402340_028260_009150", "AffAll")):
     _c = A8[_k]; mac(_nm + "Pairs", _c["hy_to_ss|mkt"]["n_pairs"]); mac(_nm + "PairsPlusOne", _c["hy_to_ss|mkt"]["n_pairs"] + 1)
     mac(_nm + "RankHc", _c["hy_to_ss|mkt"]["rank_hc_one_sided"]); mac(_nm + "RankNw", _c["hy_to_ss|mkt"]["rank_nw_one_sided"]); mac(_nm + "RankSmhHc", _c["hy_to_ss|mkt_us"]["rank_hc_one_sided"]); mac(_nm + "RankSmhNw", _c["hy_to_ss|mkt_us"]["rank_nw_one_sided"])
+mac("HtwoCorrGsGfSs", sgn(H2["ss_to_hy|mkt"]["corr_g_stock_g_fut"]))
+mac("OpenGapSsPct", r(100 * s1["H4"]["hy_to_ss|open_gap_check"]["max_abs_log_gap_bar_open_vs_daily_open"], 2)); mac("OpenGapHyPct", r(100 * s1["H4"]["ss_to_hy|open_gap_check"]["max_abs_log_gap_bar_open_vs_daily_open"], 2))
+_d = pd.read_parquet(os.path.join(DATA, "daily_005930.parquet")); _ix = pd.to_datetime(_d.index).tz_localize(None); mac("NPreDays", int(((_ix >= pd.Timestamp("2026-01-02")) & (_ix < pd.Timestamp("2026-05-27"))).sum()))
+_sv = F8["stock_valuation_check"]; mac("StockValRows", f"{_sv['n_rows']:,}"); mac("StockValEqual", f"{_sv['n_equal_within_0p0005']:,}")
+# long futures-index funds (KIWOOM 0194N0, 0194R0; 1Q 0198B0, 0198D0: product table, prospectus index type "futures", L = +2): stock held as a share of exposure
+_pf = {x["code"]: x for x in s2["direct_measure_pdf"]["per_fund"]}
+_ls = [100 * _pf[c]["stock_share_of_exposure_median"] for c in ("0194N0", "0194R0", "0198B0", "0198D0")]
+mac("FutIdxStockShareMin", r(min(_ls), 0)); mac("FutIdxStockShareMax", r(max(_ls), 0))
+mac("FutIdxKiwoomSlopeMin", r(min(_pf[c]["slope_stockleg_on_model_demand"] for c in ("0194N0", "0194R0")), 2)); mac("FutIdxKiwoomSlopeMax", r(max(_pf[c]["slope_stockleg_on_model_demand"] for c in ("0194N0", "0194R0")), 2))
 # plan registration facts
 mac("PlanDoi", "10.5281/zenodo.24617649"); mac("PlanCommitTime", "27 November 2026, 23:48 KST")
 out = "\n".join(f"\\newcommand{{\\{k}}}{{{v}}}" for k, v in sorted(M.items())) + "\n"

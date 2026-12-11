@@ -325,5 +325,11 @@
     "fut_se_nw": 0.019976440012894017
    }
   }
+ },
+ "stock_valuation_check": {
+  "n_rows": 1700,
+  "n_equal_within_0p0005": 1700,
+  "max_abs_rel_diff": 2.220446049250313e-16,
+  "n_rows_not_equal": 0
  }
 }

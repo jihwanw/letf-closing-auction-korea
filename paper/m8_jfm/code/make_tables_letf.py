@@ -67,7 +67,7 @@ lines.append(crow("Overnight, pair-free control + SMH-RS, full post sample", EW[
 lines.append(crow("Overnight, pair-free control + SMH-RS, held-out period", EW["hy_to_ss|ew_usoc|heldout"]))
 lines.append(crow("Overnight, KOSPI 200 + SMH-RS, full post sample", SO["hy_to_ss|mkt_usoc"]))
 lines.append(crow("Overnight, KOSPI 200 + SMH-RS, held-out period", SO["hy_to_ss|mkt_usoc|heldout"]))
-lines.append("\\addlinespace\\multicolumn{9}{@{}l}{\\emph{Panel B: Samsung Electronics $\\to$ SK hynix (reverse direction, no sign test pre-registered)}} \\\\")
+lines.append("\\addlinespace\\multicolumn{9}{@{}l}{\\emph{Panel B: Samsung Electronics $\\to$ SK hynix (reverse direction, no sign test registered)}} \\\\")
 lines.append(cellrow("Overnight, KOSPI 200", H["ss_to_hy"]["cells"]["r_on|mkt|nodummy|full"]))
 lines.append(cellrow("Overnight, KOSPI 200 + SMH", H["ss_to_hy"]["cells"]["r_on|mkt_us|nodummy|full"]))
 lines.append(cellrow("Next-day close-to-close, KOSPI 200", H["ss_to_hy"]["cells"]["r_nd|mkt|nodummy|full"]))
