@@ -7,7 +7,7 @@
    "short": "$\\ln(\\mathrm{Close}_{j,t}/\\mathrm{Close}_{j,t-1})$ from the daily price file.",
    "full": "Natural log of the ratio of consecutive daily closing prices of stock $j$ (regular-session close, 15:30). Source of prices: public daily price feed, frozen 25 November 2026; closes re-downloaded at the freeze matched the August files exactly.",
    "sources": "author choice (log returns); public price feed (data field)",
-   "applied": "Eqs. (1), (3); Tables 5--8"
+   "applied": "Eqs. (1), (3); Tables 5 to 8"
   },
   {
    "id": "C02",
@@ -29,7 +29,7 @@
    "id": "C04",
    "name": "Pre-close and last-half-hour returns $r^{\\mathrm{pa}}_{j,t}$, $r^{\\mathrm{last}}_{j,t}$",
    "short": "$\\ln(P_{15{:}00}/\\mathrm{Open}_t)$ and $\\ln(\\mathrm{Close}_t/P_{15{:}00})$ from five-minute bars.",
-   "full": "$P_{15{:}00}$ is the close of the last five-minute bar (labelled 14:55). The bars cover 09:00--15:00 only (72 bars a day); the last-half-hour window therefore contains twenty minutes of continuous trading and the closing auction. Driver for intraday windows: $r^{\\mathrm{pre}}_{A,t}=\\ln(P_{A,15{:}00}/\\mathrm{Close}_{A,t-1})$. Bars from the launch date only.",
+   "full": "$P_{15{:}00}$ is the close of the last five-minute bar (labelled 14:55). The bars cover 09:00 to 15:00 only (72 bars a day); the last-half-hour window therefore contains twenty minutes of continuous trading and the closing auction. Driver for intraday windows: $r^{\\mathrm{pre}}_{A,t}=\\ln(P_{A,15{:}00}/\\mathrm{Close}_{A,t-1})$. Bars from the launch date only.",
    "sources": "interface card for the five-minute bars (data field); registered amendment A1 (author choice)",
    "applied": "H4; Table 8"
   },
@@ -37,7 +37,7 @@
    "id": "C05",
    "name": "Cross-reversal coefficient $b_{\\mathrm{cross}}$",
    "short": "Coefficient on $r_{A,t}$ in Eq. (3): $B$'s overnight return on $A$'s daily return, controlling for $B$'s own return and the market.",
-   "full": "OLS coefficient in $r^{\\mathrm{on}}_{B,t}=\\alpha+b_{\\mathrm{cross}}r_{A,t}+b_{\\mathrm{own}}r_{B,t}+m\\,r^{\\mathrm{mkt}}_t(+s\\,r^{\\mathrm{SMH}}_t)+\\varepsilon_t$, estimated separately on the pre-launch (2 January--26 May 2026) and post-launch (27 May--24 November 2026) samples. A negative value means $B$'s overnight return reverses part of $A$'s day return; a positive value, overnight continuation. The outcome of the study is its post-minus-pre change.",
+   "full": "OLS coefficient in $r^{\\mathrm{on}}_{B,t}=\\alpha+b_{\\mathrm{cross}}r_{A,t}+b_{\\mathrm{own}}r_{B,t}+m\\,r^{\\mathrm{mkt}}_t(+s\\,r^{\\mathrm{SMH}}_t)+\\varepsilon_t$, estimated separately on the pre-launch (2 January to 26 May 2026) and post-launch (27 May to 24 November 2026) samples. A negative value means $B$'s overnight return reverses part of $A$'s day return; a positive value, overnight continuation. The outcome of the study is its post-minus-pre change.",
    "sources": "Lo and MacKinlay (1990) (concept: cross-autocorrelation); companion model (prediction); author choice (controls)",
    "applied": "Eq. (3); Tables 5, 6; Figures 3, 4"
   },
@@ -45,7 +45,7 @@
    "id": "C06",
    "name": "Slope-change $z$",
    "short": "$(b_{\\mathrm{post}}-b_{\\mathrm{pre}})/\\sqrt{\\mathrm{se}^2_{\\mathrm{post}}+\\mathrm{se}^2_{\\mathrm{pre}}}$ with HC or NW standard errors.",
-   "full": "Eq. (4). HC: White heteroskedasticity-consistent standard errors (frozen-analysis convention); NW: Newey--West with five lags (registered point-estimate convention). The registered plan called it a difference-in-differences $z$; it is a pre--post slope-change statistic for one pair, with no untreated difference subtracted. Compared one-sided with $-1.645$ as registered; never converted to a $p$-value across placebo pairs.",
+   "full": "Eq. (4). HC: White heteroskedasticity-consistent standard errors (frozen-analysis convention); NW: Newey-West with five lags (registered point-estimate convention). The registered plan called it a difference-in-differences $z$; it is a pre-post slope-change statistic for one pair, with no untreated difference subtracted. Compared one-sided with $-1.645$ as registered; never converted to a $p$-value across placebo pairs.",
    "sources": "Newey and West (1987) (standard); author choice (lag 5)",
    "applied": "Eq. (4); Tables 5, 6; Figure 3"
   },
@@ -77,7 +77,7 @@
    "id": "C10",
    "name": "Matched donor pool",
    "short": "Ten KOSPI 200 constituents per treated stock nearest in Mahalanobis distance on three pre-launch variables; 11 distinct donors, 110 ordered pairs.",
-   "full": "Candidates: 198 KOSPI 200 constituents as of 27 May 2026 (exchange constituent list) excluding the two treated stocks. Variables: daily-return correlation with the other treated stock, log mean daily won trading value, annualised realised volatility, all over 2 January--26 May 2026. Rule fixed in the registered plan before estimation; SK Square selected by the rule, sensitivity without it reported.",
+   "full": "Candidates: 198 KOSPI 200 constituents as of 27 May 2026 (exchange constituent list) excluding the two treated stocks. Variables: daily-return correlation with the other treated stock, log mean daily won trading value, annualised realised volatility, all over 2 January to 26 May 2026. Rule fixed in the registered plan before estimation; SK Square selected by the rule, sensitivity without it reported.",
    "sources": "registered plan §5 (author choice); exchange constituent list (data field)",
    "applied": "Table 6; Supplementary Table S1"
   },
@@ -100,7 +100,7 @@
   {
    "id": "C13",
    "name": "Minimum detectable effect (MDE)",
-   "short": "$(1.645+0.842)\\times$ the Newey--West standard error of the coefficient: one-sided 5 percent test, 80 percent power.",
+   "short": "$(1.645+0.842)\\times$ the Newey-West standard error of the coefficient: one-sided 5 percent test, 80 percent power.",
    "full": "Reported for the futures-type interaction (H2) as the plan required, and for the full-gain interaction in Section 8.1 so that the non-replication of the frozen interaction can be read against the sample's power.",
    "sources": "standard power calculation (standard); registered plan H2 (author choice)",
    "applied": "Table 7; Section 7"
@@ -109,7 +109,7 @@
    "id": "C14",
    "name": "Stock-leg and futures-leg slopes",
    "short": "Won traded in the leg on day $t$ per won of model demand $D_{i,t}$, from fund-level OLS; legs sum to one if the formula is right in total.",
-   "full": "From the exchange's daily portfolio deposit file (per creation unit; file dated $t$ is valued at the close of $t-1$, verified). Trade on day $t$ = (holding per unit in file $t+1$ minus holding per unit in file $t$) × units outstanding at the start of $t$ × closing price (futures × multiplier 10). Creations and redemptions are excluded by construction. Slope = OLS coefficient of the leg's trade on $D_{i,t}$, one regression per fund over 27 May--25 November 2026.",
+   "full": "From the exchange's daily portfolio deposit file (per creation unit; file dated $t$ is valued at the close of $t-1$, verified). Trade on day $t$ = (holding per unit in file $t+1$ minus holding per unit in file $t$) × units outstanding at the start of $t$ × closing price (futures × multiplier 10). Creations and redemptions are excluded by construction. Slope = OLS coefficient of the leg's trade on $D_{i,t}$, one regression per fund over 27 May to 25 November 2026.",
    "sources": "exchange daily portfolio deposit file (data field); exchange futures specification (multiplier); author-developed measure",
    "applied": "Section 6; Table 4; Figure 2"
   },
@@ -117,7 +117,7 @@
    "id": "C15",
    "name": "Stock-leg share of complex demand",
    "short": "Slope of the sum of the funds' stock-leg adjustments on the sum of their model demands, per complex.",
-   "full": "For each complex, the won adjustment in the stock on day $t$ summed over the funds on that underlying is regressed on the sum of their model demands $D_{i,t}$ (Eq. (1)), with Newey--West standard errors; the futures-leg slope is estimated in the same way. The two slopes sum to one if the formula is right in total (Table 4). The complex-level slope replaces the earlier median-slope approximation as the stock share of the complex's rebalancing.",
+   "full": "For each complex, the won adjustment in the stock on day $t$ summed over the funds on that underlying is regressed on the sum of their model demands $D_{i,t}$ (Eq. (1)), with Newey-West standard errors; the futures-leg slope is estimated in the same way. The two slopes sum to one if the formula is right in total (Table 4). The complex-level slope replaces the earlier median-slope approximation as the stock share of the complex's rebalancing.",
    "sources": "author-developed",
    "applied": "Sections 1, 6, 9"
   },
@@ -131,7 +131,7 @@
   },
   {
    "id": "C17",
-   "name": "Kill/re-frame rules (i)--(iii)",
+   "name": "Kill and re-frame rules (i) to (iii)",
    "short": "Registered consequences: (i) H3 fails → no gain-based identification claim; (ii) H2 asymmetry absent → venue claim withdrawn; (iii) H1 sign reversed → reported, no promotion.",
    "full": "Registered plan §6. Rule (ii) was triggered and applied after stage 2; the trigger of rule (i) did not occur, since both gain coefficients are null, and its re-framing was adopted by amendment A2 after the H1 gain test failed; rule (iii) was not triggered. The plan also lists statements excluded from any version (imported-variance decomposition, spectral-radius point estimates, calibrations from other studies).",
    "sources": "registered plan §6 (author choice); Harvey (2017), Nosek et al. (2018) (practice)",

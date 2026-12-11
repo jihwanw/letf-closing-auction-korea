@@ -10,7 +10,7 @@ s1 = json.load(open(os.path.join(R, "summary.json"))); s2 = json.load(open(os.pa
 facts = json.load(open(os.path.join(PRE, "INSTITUTIONAL_FACTS_letf_products.json"))); pool = json.load(open(os.path.join(DATA, "donor_pool_20260527.json")))
 
 def r(x, nd=2):
-    if x is None or (isinstance(x, float) and np.isnan(x)): return "---"
+    if x is None or (isinstance(x, float) and np.isnan(x)): return "n/a"
     q = Decimal(1).scaleb(-nd); v = str(Decimal(str(x)).quantize(q, rounding=ROUND_HALF_UP)); return v.replace("-", "$-$")
 def wrap(body, caption_note=None, landscape=False, size="\\small"):
     pre = "\\documentclass[border=2pt]{standalone}\n\\usepackage{booktabs,array,amsmath}\n\\usepackage[T1]{fontenc}\n\\usepackage{lmodern}\n\\begin{document}" + size + "\n"
@@ -41,11 +41,11 @@ write("products", body, "\\footnotesize")
 # ---------------- T3 H1 grid
 def cellrow(label, c, boot=True):
     bs = c.get("bootstrap")
-    bcol = f"[{r(bs['diff_ci95'][0])}, {r(bs['diff_ci95'][1])}] & {r(bs['p_diff_ge_0'],3)}" if bs else "--- & ---"
+    bcol = f"[{r(bs['diff_ci95'][0])}, {r(bs['diff_ci95'][1])}] & {r(bs['p_diff_ge_0'],3)}" if bs else "n/a & n/a"
     return f"{label} & {r(c['pre']['b'])} & {r(c['post']['b'])} & {r(c['diff'])} & {r(c['did_z_hc'])} & {r(c['did_z_nw'])} & {bcol} & {c['pre']['n']}/{c['post']['n']} \\\\"
 H = s1["H1"]; E = s2["H1_event_cells"]; HO = json.load(open(os.path.join(R, "stage2b.json")))["heldout_cells"]
 def horow(label, c, which):
-    q = c[which + "_post"]; return f"{label} & {r(c['pre']['b'])} & {r(q['b'])} & {r(q['b'] - c['pre']['b'])} & {r(c['z_hc_' + which + '_vs_pre'])} & {r(c['z_nw_' + which + '_vs_pre'])} & --- & --- & {c['pre']['n']}/{q['n']} \\\\"
+    q = c[which + "_post"]; return f"{label} & {r(c['pre']['b'])} & {r(q['b'])} & {r(q['b'] - c['pre']['b'])} & {r(c['z_hc_' + which + '_vs_pre'])} & {r(c['z_nw_' + which + '_vs_pre'])} & n/a & n/a & {c['pre']['n']}/{q['n']} \\\\"
 lines = ["\\multicolumn{9}{@{}l}{\\emph{Panel A: SK hynix $\\to$ Samsung Electronics (pre-specified direction)}} \\\\"]
 lines.append(cellrow("Overnight, KOSPI 200 (registered headline)", H["hy_to_ss"]["cells"]["r_on|mkt|nodummy|full"]))
 lines.append(cellrow("Overnight, KOSPI 200 + SMH (frozen specification)", H["hy_to_ss"]["cells"]["r_on|mkt_us|nodummy|full"]))
@@ -53,13 +53,13 @@ lines.append(cellrow("Overnight, no control", H["hy_to_ss"]["cells"]["r_on|none|
 lines.append(cellrow("Next-day close-to-close, KOSPI 200", H["hy_to_ss"]["cells"]["r_nd|mkt|nodummy|full"]))
 lines.append(cellrow("Overnight, KOSPI 200, expiry days excluded", E["hy_to_ss|r_on|mkt|ex_expiry_all"]))
 lines.append(cellrow("Overnight, KOSPI 200 + SMH, expiry days excluded", E["hy_to_ss|r_on|mkt_us|ex_expiry_all"]))
-lines.append(horow("Overnight, KOSPI 200, discovery period (27 May--21 Aug)", HO["hy_to_ss|mkt"], "discovery"))
-lines.append(horow("Overnight, KOSPI 200, held-out period (22 Aug--24 Nov)", HO["hy_to_ss|mkt"], "heldout"))
+lines.append(horow("Overnight, KOSPI 200, discovery period (27 May to 21 Aug)", HO["hy_to_ss|mkt"], "discovery"))
+lines.append(horow("Overnight, KOSPI 200, held-out period (22 Aug to 24 Nov)", HO["hy_to_ss|mkt"], "heldout"))
 lines.append(horow("Overnight, KOSPI 200 + SMH, discovery period", HO["hy_to_ss|mkt_us"], "discovery"))
 lines.append(horow("Overnight, KOSPI 200 + SMH, held-out period", HO["hy_to_ss|mkt_us"], "heldout"))
 S2C = json.load(open(os.path.join(R, "stage2c.json"))); EW = S2C["ew14_control"]; SO = S2C["smh_open_to_close"]
 def crow(label, c):
-    return f"{label} & {r(c['pre']['b'])} & {r(c['post']['b'])} & {r(c['diff'])} & {r(c['z_hc'])} & {r(c['z_nw'])} & --- & --- & {c['pre']['n']}/{c['post']['n']} \\\\"
+    return f"{label} & {r(c['pre']['b'])} & {r(c['post']['b'])} & {r(c['diff'])} & {r(c['z_hc'])} & {r(c['z_nw'])} & n/a & n/a & {c['pre']['n']}/{c['post']['n']} \\\\"
 lines.append("\\addlinespace\\multicolumn{9}{@{}l}{\\emph{Panel A, continued: cells added after registration (exploratory)}} \\\\")
 lines.append(crow("Overnight, pair-free control, full post sample", EW["hy_to_ss|ew"]))
 lines.append(crow("Overnight, pair-free control, held-out period", EW["hy_to_ss|ew|heldout"]))
@@ -84,11 +84,11 @@ def prow(label, pm, pu, n):
 lines = [prow("14 large caps (frozen-analysis set)", P["hy_to_ss|mkt"], P["hy_to_ss|mkt_us"], P["hy_to_ss|mkt"]["n_pairs"]),
          prow("Matched donor pool (KOSPI 200, pre-specified rule)", D["hy_to_ss|mkt"], D["hy_to_ss|mkt_us"], D["hy_to_ss|mkt"]["n_pairs"]),
          prow("Matched donor pool without SK Square (sensitivity)", D["sensitivity_excluding_402340"]["hy_to_ss|mkt"], D["sensitivity_excluding_402340"]["hy_to_ss|mkt_us"], D["sensitivity_excluding_402340"]["hy_to_ss|mkt"]["n_pairs"]),
-         (lambda e: f"14 large caps, pair-free control in place of KOSPI 200 (exploratory) & {e['n_pairs']} & {e['rank_hc']} & {e['rank_nw']} & {r(e['mean_z_hc'])} & {r(e['sd_z_hc'])} & --- & --- & --- \\\\")(json.load(open(os.path.join(R, "stage2c.json")))["ew14_control"]["placebo_ew"]),
+         (lambda e: f"14 large caps, pair-free control in place of KOSPI 200 (exploratory) & {e['n_pairs']} & {e['rank_hc']} & {e['rank_nw']} & {r(e['mean_z_hc'])} & {r(e['sd_z_hc'])} & n/a & n/a & n/a \\\\")(json.load(open(os.path.join(R, "stage2c.json")))["ew14_control"]["placebo_ew"]),
          "\\addlinespace\\multicolumn{9}{@{}l}{\\emph{Reverse direction (Samsung $\\to$ SK hynix), rank from the negative end}} \\\\",
          prow("14 large caps", P["ss_to_hy|mkt"], P["ss_to_hy|mkt_us"], P["ss_to_hy|mkt"]["n_pairs"]),
          prow("Matched donor pool", D["ss_to_hy|mkt"], D["ss_to_hy|mkt_us"], D["ss_to_hy|mkt"]["n_pairs"]),
-         (lambda e: f"14 large caps, pair-free control (exploratory) & {e['n_pairs']} & {e['rev_rank_hc']} & --- & {r(e['mean_z_hc'])} & {r(e['sd_z_hc'])} & --- & --- & --- \\\\")(json.load(open(os.path.join(R, "stage2c.json")))["ew14_control"]["placebo_ew"])]
+         (lambda e: f"14 large caps, pair-free control (exploratory) & {e['n_pairs']} & {e['rev_rank_hc']} & n/a & {r(e['mean_z_hc'])} & {r(e['sd_z_hc'])} & n/a & n/a & n/a \\\\")(json.load(open(os.path.join(R, "stage2c.json")))["ew14_control"]["placebo_ew"])]
 body = ("\\begin{tabular}{@{}lrrrrrrrr@{}}\n\\toprule\n & & \\multicolumn{4}{c}{KOSPI 200 control} & \\multicolumn{3}{c}{KOSPI 200 + SMH control} \\\\\n\\cmidrule(lr){3-6}\\cmidrule(lr){7-9}\nPlacebo set & Pairs & Rank (HC) & Rank (NW) & Mean $z$ & SD $z$ & Rank (HC) & Rank (NW) & Mean $z$ \\\\\n\\midrule\n" + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}")
 write("placebo", body, "\\footnotesize")
 
@@ -111,7 +111,7 @@ write("gamma", body, "\\footnotesize")
 H4 = s1["H4"]
 lines = []
 for key, lab, pred in [("hy_to_ss|y_last|gdA", "Last 30 minutes (15:00 $\\to$ close), displacement window", "$>0$"), ("hy_to_ss|y_pa|gdA", "Open $\\to$ 15:00, pre-close window", "$=0$"), ("hy_to_ss|y_on|gdA", "Overnight (close $\\to$ next open), correction window", "$<0$")]:
-    c = H4[key]; bs = c.get("bootstrap"); ci = f"[{r(bs['ci95'][0],3)}, {r(bs['ci95'][1],3)}]" if bs else "---"
+    c = H4[key]; bs = c.get("bootstrap"); ci = f"[{r(bs['ci95'][0],3)}, {r(bs['ci95'][1],3)}]" if bs else "n/a"
     lines.append(f"{lab} & {pred} & {r(c['b_level_dA'],3)} & {r(c['b_inter'],3)} & {r(c['se_nw'],3)} & {r(c['t_nw'])} & {ci} & {c['n']} & {r(c['y_sd']*100,2)} \\\\")
 body = ("\\begin{tabular}{@{}llrrrrcrr@{}}\n\\toprule\nDependent window (Samsung) & Predicted sign & $b$(driver) & $b$($\\gamma_{\\mathrm{std}}\\times$ driver) & NW s.e. & $t_{\\mathrm{NW}}$ & Bootstrap 95\\% CI & $n$ & SD of window return (\\%) \\\\\n\\midrule\n" + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}")
 write("intraday", body, "\\footnotesize")
@@ -125,7 +125,7 @@ CL = json.load(open(os.path.join(R, "stage2b.json")))["complex_level"]
 lines.append("\\addlinespace\\multicolumn{10}{@{}l}{\\emph{Complex level: total trade of all eight funds on total model demand (NW s.e. of the stock-leg slope in parentheses)}} \\\\")
 for und, lab in [("005930", "Samsung Electronics complex"), ("000660", "SK hynix complex")]:
     c = CL[und]
-    lines.append(f"{lab} & all & --- & --- & {r(c['complex_stock_slope'])} ({r(c['complex_stock_se_nw'],3)}) & {r(c['complex_fut_slope'])} & {r(c['complex_stock_slope'] + c['complex_fut_slope'])} & --- & --- & --- \\\\")
+    lines.append(f"{lab} & all & n/a & n/a & {r(c['complex_stock_slope'])} ({r(c['complex_stock_se_nw'],3)}) & {r(c['complex_fut_slope'])} & {r(c['complex_stock_slope'] + c['complex_fut_slope'])} & n/a & n/a & n/a \\\\")
 body = ("\\begin{tabular}{@{}llrrrrrrrl@{}}\n\\toprule\nFund & Index & Exposure/NAV & Stock share of & \\multicolumn{3}{c}{KRW traded per KRW of model demand} & Corr.\\ (stock leg, & Days with stock & Holds other \\\\\n & & (median) & exposure (\\%) & stock leg & futures leg & sum & model demand) & trades (\\%) & LETFs \\\\\n\\midrule\n" + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}")
 write("pdflegs", body, "\\footnotesize")
 

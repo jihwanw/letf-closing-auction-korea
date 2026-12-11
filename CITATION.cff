@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this replication package, please cite it."
 title: "Replication package: Single-stock leveraged ETFs rebalance mostly in futures: portfolio-file evidence and a registered cross-stock test from Korea's 2026 launch"
-version: jfm-v5
-doi: 10.5281/zenodo.25077356
+version: jfm-v6
+doi: 10.5281/zenodo.25079553
 authors:
   - family-names: Woo
     given-names: Jihwan
@@ -13,8 +13,11 @@ license: MIT
 repository-code: "https://github.com/jihwanw/letf-closing-auction-korea"
 identifiers:
   - type: doi
+    value: 10.5281/zenodo.25079553
+    description: "This version (jfm-v6)"
+  - type: doi
     value: 10.5281/zenodo.25077356
-    description: "This version (jfm-v5)"
+    description: "Previous version (jfm-v5, 2026-12-11)"
   - type: doi
     value: 10.5281/zenodo.25076758
     description: "Previous version (jfm-v4, 2026-12-10)"
