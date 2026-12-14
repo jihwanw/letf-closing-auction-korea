@@ -107,14 +107,16 @@ for key, lab in [("hy_to_ss|mkt", "KOSPI 200"), ("hy_to_ss|mkt_us", "KOSPI 200 +
 body = ("\\begin{tabular}{@{}lrrrrr@{}}\n\\toprule\nGain measure in the interaction & Coefficient & NW s.e. & $t_{\\mathrm{NW}}$ & $n$ & MDE \\\\\n\\midrule\n" + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}")
 write("gamma", body, "\\footnotesize")
 
-# ---------------- T6 intraday
+# ---------------- T6 intraday (windows in columns, statistics in rows)
 H4 = s1["H4"]
-lines = []
-for key, lab, pred in [("hy_to_ss|y_last|gdA", "Last 30 minutes (15:00 $\\to$ close), displacement window", "$>0$"), ("hy_to_ss|y_pa|gdA", "Open $\\to$ 15:00, pre-close window", "$=0$"), ("hy_to_ss|y_on|gdA", "Overnight (close $\\to$ next open), correction window", "$<0$")]:
+cols = []
+for key, lab, pred in [("hy_to_ss|y_last|gdA", "\\shortstack{Last 30 minutes\\\\(15:00 to close)}", "$>0$"), ("hy_to_ss|y_pa|gdA", "\\shortstack{Open to 15:00\\\\(pre-close)}", "$=0$"), ("hy_to_ss|y_on|gdA", "\\shortstack{Overnight\\\\(close to next open)}", "$<0$")]:
     c = H4[key]; bs = c.get("bootstrap"); ci = f"[{r(bs['ci95'][0],3)}, {r(bs['ci95'][1],3)}]" if bs else "n/a"
-    lines.append(f"{lab} & {pred} & {r(c['b_level_dA'],3)} & {r(c['b_inter'],3)} & {r(c['se_nw'],3)} & {r(c['t_nw'])} & {ci} & {c['n']} & {r(c['y_sd']*100,2)} \\\\")
-body = ("\\begin{tabular}{@{}llrrrrcrr@{}}\n\\toprule\nDependent window (Samsung) & Predicted sign & $b$(driver) & $b$($\\gamma_{\\mathrm{std}}\\times$ driver) & NW s.e. & $t_{\\mathrm{NW}}$ & Bootstrap 95\\% CI & $n$ & SD of window return (\\%) \\\\\n\\midrule\n" + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}")
-write("intraday", body, "\\footnotesize")
+    cols.append((lab, [pred, r(c['b_level_dA'],3), r(c['b_inter'],3), r(c['se_nw'],3), r(c['t_nw']), ci, str(c['n']), r(c['y_sd']*100,2)]))
+rows_lab = ["Predicted sign of interaction", "$b$(driver)", "$b$($\\gamma_{\\mathrm{std}}\\times$ driver)", "Newey-West s.e. of interaction", "$t_{\\mathrm{NW}}$ of interaction", "Bootstrap 95\\% CI of interaction", "$n$", "SD of window return (\\%)"]
+lines = [f"{rows_lab[k]} & " + " & ".join(c[1][k] for c in cols) + " \\\\" for k in range(len(rows_lab))]
+body = ("\\begin{tabular}{@{}lccc@{}}\n\\toprule\n\\shortstack[l]{Dependent variable:\\\\Samsung's return in the window} & " + " & ".join(c[0] for c in cols) + " \\\\\n\\midrule\n" + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}")
+write("intraday", body, "\\small")
 
 # ---------------- T7 PDF direct measure
 recs = sorted(s2["direct_measure_pdf"]["per_fund"], key=lambda x: (x["underlying"] != "005930", x["fund_type"] != "stock-index", x["code"]))
