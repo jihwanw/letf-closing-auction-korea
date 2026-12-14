@@ -79,17 +79,30 @@ write("h1grid", body, "\\footnotesize")
 
 # ---------------- T4 placebo ranks
 P = s1["placebo"]; D = s2["donor_pool"]
-def prow(label, pm, pu, n):
-    return f"{label} & {n} & {pm['rank_hc_one_sided']} & {pm['rank_nw_one_sided']} & {r(pm['placebo_z_hc_mean'])} & {r(pm['placebo_z_hc_sd'])} & {pu['rank_hc_one_sided']} & {pu['rank_nw_one_sided']} & {r(pu['placebo_z_hc_mean'])} \\\\"
-lines = [prow("14 large caps (frozen-analysis set)", P["hy_to_ss|mkt"], P["hy_to_ss|mkt_us"], P["hy_to_ss|mkt"]["n_pairs"]),
-         prow("Matched donor pool (KOSPI 200, pre-specified rule)", D["hy_to_ss|mkt"], D["hy_to_ss|mkt_us"], D["hy_to_ss|mkt"]["n_pairs"]),
-         prow("Matched donor pool without SK Square (sensitivity)", D["sensitivity_excluding_402340"]["hy_to_ss|mkt"], D["sensitivity_excluding_402340"]["hy_to_ss|mkt_us"], D["sensitivity_excluding_402340"]["hy_to_ss|mkt"]["n_pairs"]),
-         (lambda e: f"14 large caps, pair-free control in place of KOSPI 200 (exploratory) & {e['n_pairs']} & {e['rank_hc']} & {e['rank_nw']} & {r(e['mean_z_hc'])} & {r(e['sd_z_hc'])} & n/a & n/a & n/a \\\\")(json.load(open(os.path.join(R, "stage2c.json")))["ew14_control"]["placebo_ew"]),
-         "\\addlinespace\\multicolumn{9}{@{}l}{\\emph{Reverse direction (Samsung $\\to$ SK hynix), rank from the negative end}} \\\\",
-         prow("14 large caps", P["ss_to_hy|mkt"], P["ss_to_hy|mkt_us"], P["ss_to_hy|mkt"]["n_pairs"]),
-         prow("Matched donor pool", D["ss_to_hy|mkt"], D["ss_to_hy|mkt_us"], D["ss_to_hy|mkt"]["n_pairs"]),
-         (lambda e: f"14 large caps, pair-free control (exploratory) & {e['n_pairs']} & {e['rev_rank_hc']} & n/a & {r(e['mean_z_hc'])} & {r(e['sd_z_hc'])} & n/a & n/a & n/a \\\\")(json.load(open(os.path.join(R, "stage2c.json")))["ew14_control"]["placebo_ew"])]
-body = ("\\begin{tabular}{@{}lrrrrrrrr@{}}\n\\toprule\n & & \\multicolumn{4}{c}{KOSPI 200 control} & \\multicolumn{3}{c}{KOSPI 200 + SMH control} \\\\\n\\cmidrule(lr){3-6}\\cmidrule(lr){7-9}\nPlacebo set & Pairs & Rank (HC) & Rank (NW) & Mean $z$ & SD $z$ & Rank (HC) & Rank (NW) & Mean $z$ \\\\\n\\midrule\n" + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}")
+def prow(label, pm, n):
+    sd = r(pm['placebo_z_hc_sd']) if 'placebo_z_hc_sd' in pm else "n/a"
+    return f"{label} & {n} & {pm['rank_hc_one_sided']} & {pm['rank_nw_one_sided']} & {r(pm['placebo_z_hc_mean'])} & {sd} \\\\"
+EW14 = json.load(open(os.path.join(R, "stage2c.json")))["ew14_control"]["placebo_ew"]
+def pairfree(label, e, rev=False):
+    return f"{label} & {e['n_pairs']} & {e['rev_rank_hc' if rev else 'rank_hc']} & {'n/a' if rev else e['rank_nw']} & {r(e['mean_z_hc'])} & {r(e['sd_z_hc'])} \\\\"
+FWD, REV = "hy_to_ss", "ss_to_hy"
+lines = ["\\multicolumn{6}{@{}l}{\\emph{Panel A: KOSPI 200 control}} \\\\", "\\emph{SK hynix $\\to$ Samsung Electronics} & & & & & \\\\",
+         prow("14 large caps (frozen-analysis set)", P[FWD + "|mkt"], P[FWD + "|mkt"]["n_pairs"]),
+         prow("Matched donor pool (pre-specified rule)", D[FWD + "|mkt"], D[FWD + "|mkt"]["n_pairs"]),
+         prow("Matched donor pool without SK Square", D["sensitivity_excluding_402340"][FWD + "|mkt"], D["sensitivity_excluding_402340"][FWD + "|mkt"]["n_pairs"]),
+         pairfree("14 large caps, pair-free control (exploratory)", EW14),
+         "\\emph{Samsung Electronics $\\to$ SK hynix (rank from the negative end)} & & & & & \\\\",
+         prow("14 large caps", P[REV + "|mkt"], P[REV + "|mkt"]["n_pairs"]),
+         prow("Matched donor pool", D[REV + "|mkt"], D[REV + "|mkt"]["n_pairs"]),
+         pairfree("14 large caps, pair-free control (exploratory)", EW14, rev=True),
+         "\\addlinespace\\multicolumn{6}{@{}l}{\\emph{Panel B: KOSPI 200 and SMH control}} \\\\", "\\emph{SK hynix $\\to$ Samsung Electronics} & & & & & \\\\",
+         prow("14 large caps (frozen-analysis set)", P[FWD + "|mkt_us"], P[FWD + "|mkt"]["n_pairs"]),
+         prow("Matched donor pool (pre-specified rule)", D[FWD + "|mkt_us"], D[FWD + "|mkt"]["n_pairs"]),
+         prow("Matched donor pool without SK Square", D["sensitivity_excluding_402340"][FWD + "|mkt_us"], D["sensitivity_excluding_402340"][FWD + "|mkt"]["n_pairs"]),
+         "\\emph{Samsung Electronics $\\to$ SK hynix (rank from the negative end)} & & & & & \\\\",
+         prow("14 large caps", P[REV + "|mkt_us"], P[REV + "|mkt"]["n_pairs"]),
+         prow("Matched donor pool", D[REV + "|mkt_us"], D[REV + "|mkt"]["n_pairs"])]
+body = ("\\begin{tabular}{@{}lrrrrr@{}}\n\\toprule\nPlacebo set & Pairs & Rank (HC) & Rank (NW) & Mean $z$ & SD $z$ \\\\\n\\midrule\n" + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}")
 write("placebo", body, "\\footnotesize")
 
 # ---------------- T5 gain interactions

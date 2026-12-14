@@ -1,6 +1,6 @@
 # Single-stock leveraged ETFs rebalance mostly in futures: portfolio-file evidence and a registered cross-stock test from Korea's 2026 launch
 
-Replication package (release `jfm-v9`, 14 December 2026; earlier releases `jfsr-v1`, `jfm-v1` to `jfm-v8`). Author: Jihwan Woo (ORCID 0000-0002-0424-0242), Amazon Web Services, Seoul.
+Replication package (release `jfm-v10`, 14 December 2026; earlier releases `jfsr-v1`, `jfm-v1` to `jfm-v9`). Author: Jihwan Woo (ORCID 0000-0002-0424-0242), Amazon Web Services, Seoul.
 
 | Release | Date | DOI | Content |
 |---|---|---|---|
@@ -14,7 +14,8 @@ Replication package (release `jfm-v9`, 14 December 2026; earlier releases `jfsr-
 | `jfm-v6` | 2026-12-11 | 10.5281/zenodo.25079553 | Generators after the language pass (first person singular, no dashes in the printed text): the definitions table (`paper/m8_jfm/code/concepts.json`) and the table generator (`make_tables_letf.py`, empty cells printed as n/a). Results as `jfm-v5`. |
 | `jfm-v7`  | 2026-12-12 | 10.5281/zenodo.25107758 | Amendment A12: daily series of the 14 single-stock futures contracts the funds hold (`code/m8_sstock_futures_series.py`) and the funds' stake in them relative to open interest and volume, with the futures close against the stock close (`code/m8_futures_market_depth.py`, `results/m8_jfm/futures_market_depth.json`); number generator extended; H2 contrast refit note. Registered results unchanged. |
 | `jfm-v8`  | 2026-12-14 | 10.5281/zenodo.25180431 | Manuscript restructured into five sections: definitions table (`paper/m8_jfm/code/concepts.json`) with the new section and table numbers, and the build script (supplement bibliography). Results as `jfm-v7`. |
-| `jfm-v9` (this release) | 2026-12-14 | 10.5281/zenodo.25180775 | Table generator: the intraday localisation table is rebuilt with the three windows in columns (`paper/m8_jfm/code/make_tables_letf.py`). Results as `jfm-v7`. |
+| `jfm-v9` | 2026-12-14 | 10.5281/zenodo.25180775 | Table generator: the intraday localisation table is rebuilt with the three windows in columns (`paper/m8_jfm/code/make_tables_letf.py`). Results as `jfm-v7`. |
+| `jfm-v10` (this release) | 2026-12-14 | 10.5281/zenodo.25181166 | Table generator: the placebo-rank table is rebuilt as two stacked panels (`paper/m8_jfm/code/make_tables_letf.py`). Results as `jfm-v7`. |
 
 Concept DOI (always resolves to the latest version): 10.5281/zenodo.24617648.
 
@@ -69,6 +70,6 @@ The plan was committed to the author's private working repository at 23:48:57 KS
 
 ## Citation
 
-Woo, J. (2026). Replication package for "Single-stock leveraged ETFs rebalance mostly in futures: portfolio-file evidence and a registered cross-stock test from Korea's 2026 launch" (jfm-v9). Zenodo. https://doi.org/10.5281/zenodo.25180775
+Woo, J. (2026). Replication package for "Single-stock leveraged ETFs rebalance mostly in futures: portfolio-file evidence and a registered cross-stock test from Korea's 2026 launch" (jfm-v10). Zenodo. https://doi.org/10.5281/zenodo.25181166
 
 License: MIT (see `LICENSE`).
