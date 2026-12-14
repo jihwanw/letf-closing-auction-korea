@@ -24,6 +24,9 @@ def build(mode):
             b = subprocess.run(["bibtex", "main"], cwd=WORK, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
             if "error" in b.stdout.lower():
                 print("bibtex:\n", b.stdout[-2000:])
+            b2 = subprocess.run(["bibtex", "supplement"], cwd=WORK, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
+            if "error" in b2.stdout.lower():
+                print("bibtex supplement:\n", b2.stdout[-2000:])
     log = open(os.path.join(WORK, "main.log"), errors="ignore").read()
     errors = len(re.findall(r"^! ", log, re.M)); undefined = len(re.findall(r"undefined", log))
     warn_cit = len(re.findall(r"Citation `.*' undefined", log)); warn_ref = len(re.findall(r"Reference `.*' undefined", log))

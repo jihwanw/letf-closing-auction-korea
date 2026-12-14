@@ -1,6 +1,6 @@
 # Single-stock leveraged ETFs rebalance mostly in futures: portfolio-file evidence and a registered cross-stock test from Korea's 2026 launch
 
-Replication package (release `jfm-v7`, 12 December 2026; earlier releases `jfsr-v1`, `jfm-v1` to `jfm-v6`). Author: Jihwan Woo (ORCID 0000-0002-0424-0242), Amazon Web Services, Seoul.
+Replication package (release `jfm-v8`, 12 December 2026; earlier releases `jfsr-v1`, `jfm-v1` to `jfm-v7`). Author: Jihwan Woo (ORCID 0000-0002-0424-0242), Amazon Web Services, Seoul.
 
 | Release | Date | DOI | Content |
 |---|---|---|---|
@@ -12,7 +12,8 @@ Replication package (release `jfm-v7`, 12 December 2026; earlier releases `jfsr-
 | `jfm-v4` | 2026-12-10 | 10.5281/zenodo.25076758 | Corrections from the sentence-level review: number generators (futures-leg share from the slope, open-gap, correlation and trading-day macros, long futures-index fund stock shares), the stock-valuation check in `code/m8_futures_leg_checks.py`, the definitions table, the table labels; amendment A11 (time label of A1). Results of stages 1 to 2d as `jfm-v3`. |
 | `jfm-v5` | 2026-12-11 | 10.5281/zenodo.25077356 | The introduction's example of 8 June 2026 (closing price of the ACE SK hynix fund against the stock and its sister funds): `code/m8_june8_episode.py`, `results/m8_jfm/june8_episode.json`, and the number generator. Results of stages 1 to 2d as `jfm-v4`. |
 | `jfm-v6` | 2026-12-11 | 10.5281/zenodo.25079553 | Generators after the language pass (first person singular, no dashes in the printed text): the definitions table (`paper/m8_jfm/code/concepts.json`) and the table generator (`make_tables_letf.py`, empty cells printed as n/a). Results as `jfm-v5`. |
-| `jfm-v7` (this release) | 2026-12-12 | 10.5281/zenodo.25107758 | Amendment A12: daily series of the 14 single-stock futures contracts the funds hold (`code/m8_sstock_futures_series.py`) and the funds' stake in them relative to open interest and volume, with the futures close against the stock close (`code/m8_futures_market_depth.py`, `results/m8_jfm/futures_market_depth.json`); number generator extended; H2 contrast refit note. Registered results unchanged. |
+| `jfm-v7`  | 2026-12-12 | 10.5281/zenodo.25107758 | Amendment A12: daily series of the 14 single-stock futures contracts the funds hold (`code/m8_sstock_futures_series.py`) and the funds' stake in them relative to open interest and volume, with the futures close against the stock close (`code/m8_futures_market_depth.py`, `results/m8_jfm/futures_market_depth.json`); number generator extended; H2 contrast refit note. Registered results unchanged. |
+| `jfm-v8` (this release) | 2026-12-12 | 10.5281/zenodo.25180431 | Manuscript restructured into five sections: definitions table (`paper/m8_jfm/code/concepts.json`) with the new section and table numbers, and the build script (supplement bibliography). Results as `jfm-v7`. |
 
 Concept DOI (always resolves to the latest version): 10.5281/zenodo.24617648.
 
