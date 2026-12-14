@@ -77,6 +77,24 @@ lines.append(crow("Overnight, pair-free control, held-out period", EW["ss_to_hy|
 body = ("\\begin{tabular}{@{}lrrrrrccr@{}}\n\\toprule\nSpecification & $b_{\\mathrm{pre}}$ & $b_{\\mathrm{post}}$ & Post$-$pre & $z_{\\mathrm{HC}}$ & $z_{\\mathrm{NW}}$ & Bootstrap 95\\% CI of post$-$pre & $P(\\text{diff}\\ge0)$ & $n_{\\mathrm{pre}}/n_{\\mathrm{post}}$ \\\\\n\\midrule\n" + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}")
 write("h1grid", body, "\\footnotesize")
 
+# ---------------- T3 (main text): compact form of the grid. Same cells as in h1grid; the bootstrap-interval column is dropped (it stays in T_h1grid).
+def compact(line):
+    f = line[:-len(" \\\\")].split(" & "); assert len(f) == 9, line
+    return " & ".join(f[:6] + f[7:]) + " \\\\"
+mlines = ["\\multicolumn{8}{@{}l}{\\emph{Panel A: SK hynix $\\to$ Samsung Electronics (pre-specified direction)}} \\\\"]
+mlines.append(compact(cellrow("KOSPI 200 (registered headline)", H["hy_to_ss"]["cells"]["r_on|mkt|nodummy|full"])))
+mlines.append(compact(cellrow("KOSPI 200 + SMH (frozen specification)", H["hy_to_ss"]["cells"]["r_on|mkt_us|nodummy|full"])))
+mlines.append(compact(horow("KOSPI 200, held-out period", HO["hy_to_ss|mkt"], "heldout")))
+mlines.append(compact(horow("KOSPI 200 + SMH, held-out period", HO["hy_to_ss|mkt_us"], "heldout")))
+mlines.append(compact(crow("Pair-free control (exploratory)", EW["hy_to_ss|ew"])))
+mlines.append(compact(crow("Pair-free control, held-out period (exploratory)", EW["hy_to_ss|ew|heldout"])))
+mlines.append(compact(crow("Pair-free control + SMH-RS, held-out period (exploratory)", EW["hy_to_ss|ew_usoc|heldout"])))
+mlines.append("\\addlinespace\\multicolumn{8}{@{}l}{\\emph{Panel B: Samsung Electronics $\\to$ SK hynix (reverse direction, no sign test registered)}} \\\\")
+mlines.append(compact(cellrow("KOSPI 200", H["ss_to_hy"]["cells"]["r_on|mkt|nodummy|full"])))
+mlines.append(compact(crow("Pair-free control (exploratory)", EW["ss_to_hy|ew"])))
+body = ("\\begin{tabular}{@{}lrrrrrcr@{}}\n\\toprule\nMarket control and sample & $b_{\\mathrm{pre}}$ & $b_{\\mathrm{post}}$ & Post$-$pre & $z_{\\mathrm{HC}}$ & $z_{\\mathrm{NW}}$ & $P(\\text{diff}\\ge0)$ & $n_{\\mathrm{pre}}/n_{\\mathrm{post}}$ \\\\\n\\midrule\n" + "\n".join(mlines) + "\n\\bottomrule\n\\end{tabular}")
+write("h1main", body, "\\footnotesize")
+
 # ---------------- T4 placebo ranks
 P = s1["placebo"]; D = s2["donor_pool"]
 def prow(label, pm, n):

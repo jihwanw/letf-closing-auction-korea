@@ -34,6 +34,7 @@ mac("SmhPreB", sgn(hs["pre"]["b"])); mac("SmhPostB", sgn(hs["post"]["b"])); mac(
 mac("SmhBootLo", r(hs["bootstrap"]["diff_ci95"][0])); mac("SmhBootHi", r(hs["bootstrap"]["diff_ci95"][1])); mac("SmhBootP", r(hs["bootstrap"]["p_diff_ge_0"], 4))
 mac("NdPostB", sgn(nd_["post"]["b"])); mac("NdZnw", sgn(nd_["did_z_nw"]))
 rv = s1["H1"]["ss_to_hy"]["cells"]; rvm = rv["r_on|mkt|nodummy|full"]; rvs = rv["r_on|mkt_us|nodummy|full"]
+mac("RevPostCiLo", sgn(rvm["post"]["b"] - 1.96 * rvm["post"]["se_nw"])); mac("RevPostCiHi", sgn(rvm["post"]["b"] + 1.96 * rvm["post"]["se_nw"]))   # normal 95 percent interval of the reverse post-launch coefficient (the plan: "reported with intervals")
 mac("RevPreB", sgn(rvm["pre"]["b"])); mac("RevPostB", sgn(rvm["post"]["b"])); mac("RevPostTnw", sgn(rvm["post"]["t_nw"])); mac("RevZhc", sgn(rvm["did_z_hc"])); mac("RevZnw", sgn(rvm["did_z_nw"]))
 mac("RevSmhPostB", sgn(rvs["post"]["b"])); mac("RevSmhZhc", sgn(rvs["did_z_hc"]))
 # placebo 14 large caps
@@ -141,6 +142,7 @@ for key, nm in [("hy_to_ss|mkt", "Held"), ("hy_to_ss|mkt_us", "HeldSmh"), ("ss_t
 for und, nm in [("000660", "Hy"), ("005930", "Ss")]:
     c = CL[und]
     mac("CplxStockSlope" + nm, r(c["complex_stock_slope"])); mac("CplxStockSe" + nm, r(c["complex_stock_se_nw"], 3)); mac("CplxFutSlope" + nm, r(c["complex_fut_slope"]))
+    assert c["complex_stock_slope"] < c["complex_fut_slope"]   # text claims: "most of the adjustment in futures", "the smaller stock leg" (abstract, introduction)
     mac("CplxSumSlope" + nm, r(c["complex_stock_slope"] + c["complex_fut_slope"])); mac("CplxStockPct" + nm, pct(c["complex_stock_slope"], 0)); mac("CplxFutPct" + nm, pct(c["complex_fut_slope"], 0)); mac("CplxDays" + nm, c["n_days"])
 mac("SimpleRetMaxChg", r(max(CL[u]["max_abs_slope_change_simple_vs_log"] for u in CL), 3))
 mac("TopTwoShareSs", pct(DS["005930"]["top2_share_launch"], 0)); mac("TopTwoShareHy", pct(DS["000660"]["top2_share_launch"], 0)); mac("AumLaunchTotTrn", r(DS["aum_launch_total_all"] / 1e12, 1))
@@ -175,6 +177,7 @@ mac("ExDate", "24 November 2026"); mac("ExRetPct", r(100 * EX["r1_hynix"], 1)); 
 mac("ExStockBefore", int(EX["stock_shares_per_unit_before"])); mac("ExStockAfter", int(EX["stock_shares_per_unit_after"])); mac("ExFutBefore", r(EX["fut_contracts_per_unit_before"])); mac("ExFutAfter", r(EX["fut_contracts_per_unit_after"]))
 mac("ExDemandBn", r(EX["model_demand_krw"] / 1e9, 0)); mac("ExStockBn", r(EX["stock_leg_krw"] / 1e9, 0)); mac("ExFutBn", r(EX["fut_leg_krw"] / 1e9, 0)); mac("ExStockSharePct", pct(EX["stock_leg_krw"] / EX["model_demand_krw"], 0))
 mac("Ratio" + "AumToStockHy", r(1 / CL["000660"]["complex_stock_slope"], 1)); mac("RatioAumToStockSs", r(1 / CL["005930"]["complex_stock_slope"], 1))
+assert min(1 / CL["000660"]["complex_stock_slope"], 1 / CL["005930"]["complex_stock_slope"]) > 2   # text claim in the supervisors subsection: "by more than a factor of two"
 # stage 2d (A8): supervisory statistic vs last-half-hour volume, collinearity of the registered control, futures-fund stock slopes; example fund slope
 s2d = json.load(open(os.path.join(R, "stage2d.json"))); SV = s2d["supervisory_statistic"]; CO = s2d["collinearity"]
 for und, nm in [("hynix", "Hy"), ("samsung", "Ss")]:

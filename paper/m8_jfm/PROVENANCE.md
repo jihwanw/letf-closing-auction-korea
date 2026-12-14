@@ -19,24 +19,28 @@ read only the files below. Nothing is typed by hand in the tex except institutio
 `INSTITUTIONAL_FACTS_letf_products.json` (16 DART prospectuses; KRX ETF master), `INSTITUTIONAL_FACTS_krx_calendar.json`,
 `INSTITUTIONAL_FACTS_fsc_policy.json` (FSC releases 86973, 87353, 87403; local copies docs/sources/fsc/).
 
-## Tables
+## Tables (numbering of the JFM manuscript after the five-section restructure of 2026-12-14)
 | Manuscript | Generated file | Source keys |
 |---|---|---|
 | Table 1 products | `T_products` | INSTITUTIONAL_FACTS_letf_products.json funds[]; krx_etf_daily_* at 2026-05-27 and 2026-11-25 |
-| Table 2 H1 grid | `T_h1grid` | summary.json H1.hy_to_ss.cells[r_on|mkt|nodummy|full, r_on|mkt_us|…, r_on|none|…, r_nd|mkt|…], H1.ss_to_hy.cells[…]; stage2.json H1_event_cells[hy_to_ss|r_on|mkt|ex_expiry_all, …mkt_us…] |
-| Table 3 placebo | `T_placebo` | summary.json placebo[hy_to_ss|mkt, hy_to_ss|mkt_us, ss_to_hy|mkt, ss_to_hy|mkt_us]; stage2.json donor_pool[…], donor_pool.sensitivity_excluding_402340 |
-| Table 4 gains | `T_gamma` | summary.json gamma[hy_to_ss|gamma_full|mkt, …mkt_us, hy_to_ss|gamma_pre|mkt, …mkt_us]; stage2.json H2[hy_to_ss|mkt, hy_to_ss|mkt_us] |
-| Table 5 intraday | `T_intraday` | summary.json H4[hy_to_ss|y_last|gdA, hy_to_ss|y_pa|gdA, hy_to_ss|y_on|gdA] |
-| Table 6 PDF legs | `T_pdflegs` | stage2.json direct_measure_pdf.per_fund[] |
-| Table A1 donors | `T_donors` | donor_pool_20260527.json detail[005930|000660].picks |
+| Table 2 definitions (short form) | `T_defs_short` | code/concepts.json rows[] via code/make_defs_table.py |
+| Table 3 PDF legs | `T_pdflegs` | stage2.json direct_measure_pdf.per_fund[] |
+| Table 4 cross-reversal, compact | `T_h1main` | same cells as T_h1grid: summary.json H1.hy_to_ss.cells[r_on|mkt|nodummy|full, r_on|mkt_us|nodummy|full], H1.ss_to_hy.cells[r_on|mkt|nodummy|full]; stage2b.json heldout_cells[hy_to_ss|mkt, hy_to_ss|mkt_us]; stage2c.json ew14_control[hy_to_ss|ew, hy_to_ss|ew|heldout, hy_to_ss|ew_usoc|heldout, ss_to_hy|ew] |
+| Table 5 placebo | `T_placebo` | summary.json placebo[hy_to_ss|mkt, hy_to_ss|mkt_us, ss_to_hy|mkt, ss_to_hy|mkt_us]; stage2.json donor_pool[…], donor_pool.sensitivity_excluding_402340; stage2c.json ew14_control.placebo_ew |
+| Table 6 gains | `T_gamma` | summary.json gamma[hy_to_ss|gamma_full|mkt, …mkt_us, hy_to_ss|gamma_pre|mkt, …mkt_us]; stage2.json H2[hy_to_ss|mkt, hy_to_ss|mkt_us] |
+| Table 7 intraday | `T_intraday` | summary.json H4[hy_to_ss|y_last|gdA, hy_to_ss|y_pa|gdA, hy_to_ss|y_on|gdA] |
+| Supplementary Table S1 donors | `T_donors` | donor_pool_20260527.json detail[005930|000660].picks |
+| Supplementary Table S2 literature | typed table (sections/lit_table_supp.tex) | reviews/lit/refcheck_2026-12-10 abstracts |
+| Supplementary Table S3 further registered and exploratory cells | `T_h1grid` | summary.json H1 cells; stage2.json H1_event_cells; stage2b.json heldout_cells; stage2c.json ew14_control, smh_open_to_close |
+| Supplementary Table S4 definitions (full form) | `T_defs_full_long` | code/concepts.json rows[] |
 
 ## Figures
 | Manuscript | File | Source |
 |---|---|---|
 | Figure 1 gains | `figs/fig1_gains.pdf` | gamma_series() from krx_etf_daily_*; STOCK_FUNDS/FUT_FUNDS split |
-| Figure 2 placebo | `figs/fig2_placebo.pdf` | summary.json placebo.pairs|mkt; stage2.json donor_pool.pairs|mkt; treated z from H1 cells |
-| Figure 3 legs | `figs/fig3_legs.pdf` | pdf_legs_0193T0.parquet, pdf_legs_0193W0.parquet; stage2.json direct_measure_pdf.per_fund |
-| Figure 4 rolling | `figs/fig4_rolling.pdf` | build_series() daily_005930/000660/069500; 60-day rolling OLS (NW s.e.) |
+| Figure 2 legs | `figs/fig3_legs.pdf` | pdf_legs_0193T0.parquet, pdf_legs_0193W0.parquet; stage2.json direct_measure_pdf.per_fund |
+| Supplementary Figure S1 placebo | `figs/fig2_placebo.pdf` | summary.json placebo.pairs|mkt; stage2.json donor_pool.pairs|mkt; treated z from H1 cells |
+| Supplementary Figure S2 rolling | `figs/fig4_rolling.pdf` | build_series() daily_005930/000660/069500; 60-day rolling OLS (NW s.e.) |
 
 ## Prose macros
 `numbers.json` lists all 379 macros with values; `code/make_numbers_letf.py` shows the key for each. Typed literals that are not macros:
