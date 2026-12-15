@@ -1,6 +1,6 @@
 # Stock and futures legs of single-stock leveraged ETF rebalancing: portfolio-file evidence and a registered cross-stock test from Korea's 2026 launch
 
-Replication package (release `jfm-v11`, 14 December 2026; earlier releases `jfsr-v1`, `jfm-v1` to `jfm-v10`). Author: Jihwan Woo (ORCID 0000-0002-0424-0242), Amazon Web Services, Seoul.
+Replication package (release `jfm-v12`, 15 December 2026; earlier releases `jfsr-v1`, `jfm-v1` to `jfm-v11`). Author: Jihwan Woo (ORCID 0000-0002-0424-0242), Amazon Web Services, Seoul.
 
 | Release | Date | DOI | Content |
 |---|---|---|---|
@@ -16,7 +16,8 @@ Replication package (release `jfm-v11`, 14 December 2026; earlier releases `jfsr
 | `jfm-v8`  | 2026-12-14 | 10.5281/zenodo.25180431 | Manuscript restructured into five sections: definitions table (`paper/m8_jfm/code/concepts.json`) with the new section and table numbers, and the build script (supplement bibliography). Results as `jfm-v7`. |
 | `jfm-v9` | 2026-12-14 | 10.5281/zenodo.25180775 | Table generator: the intraday localisation table is rebuilt with the three windows in columns (`paper/m8_jfm/code/make_tables_letf.py`). Results as `jfm-v7`. |
 | `jfm-v10` | 2026-12-14 | 10.5281/zenodo.25181166 | Table generator: the placebo-rank table is rebuilt as two stacked panels (`paper/m8_jfm/code/make_tables_letf.py`). Results as `jfm-v7`. |
-| `jfm-v11` (this release) | 2026-12-14 | 10.5281/zenodo.25194883 | Manuscript retitled ("Stock and futures legs of single-stock leveraged ETF rebalancing: ...") and its results section compressed: a compact cross-reversal table for the main text (`T_h1main`, same cells as `T_h1grid`), definitions table locations, a normal interval for the reverse coefficient and two assertions on text claims in the number generator. Results as `jfm-v7`. |
+| `jfm-v11` | 2026-12-14 | 10.5281/zenodo.25194883 | Manuscript retitled ("Stock and futures legs of single-stock leveraged ETF rebalancing: ...") and its results section compressed: a compact cross-reversal table for the main text (`T_h1main`, same cells as `T_h1grid`), definitions table locations, a normal interval for the reverse coefficient and two assertions on text claims in the number generator. Results as `jfm-v7`. |
+| `jfm-v12` (this release) | 2026-12-15 | 10.5281/zenodo.25218181 | Figure generator: the axis label of the gain figure now uses the notation of equation (2) of the manuscript (`paper/m8_jfm/code/make_figs_letf.py`). Results as `jfm-v7`. |
 
 Concept DOI (always resolves to the latest version): 10.5281/zenodo.24617648.
 
@@ -71,6 +72,6 @@ The plan was committed to the author's private working repository at 23:48:57 KS
 
 ## Citation
 
-Woo, J. (2026). Replication package for "Stock and futures legs of single-stock leveraged ETF rebalancing: portfolio-file evidence and a registered cross-stock test from Korea's 2026 launch" (jfm-v11). Zenodo. https://doi.org/10.5281/zenodo.25194883
+Woo, J. (2026). Replication package for "Stock and futures legs of single-stock leveraged ETF rebalancing: portfolio-file evidence and a registered cross-stock test from Korea's 2026 launch" (jfm-v12). Zenodo. https://doi.org/10.5281/zenodo.25218181
 
 License: MIT (see `LICENSE`).

@@ -20,7 +20,7 @@ for ax, (und, lab) in zip(axes, [("000660", "SK hynix complex"), ("005930", "Sam
     ax.plot(gf_.index, gf_.values, color=C3, lw=1.0, label="futures-index funds")
     ax.set_title(lab); ax.set_xlabel("2026"); ax.tick_params(axis="x", labelrotation=0)
     ax.xaxis.set_major_formatter(matplotlib.dates.DateFormatter("%b"))
-axes[0].set_ylabel("$\\gamma_t = K_{t-1}/\\mathrm{ADV}_{t-1}$")
+axes[0].set_ylabel("$\\gamma_t = K_t/\\mathrm{ADV}_{t-1}$")
 h, l = axes[0].get_legend_handles_labels(); fig.legend(h, l, frameon=False, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.01))
 fig.tight_layout(rect=(0, 0.08, 1, 1)); fig.savefig(os.path.join(FIG, "fig1_gains.pdf")); plt.close(fig)
 
